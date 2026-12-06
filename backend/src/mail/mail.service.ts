@@ -43,7 +43,7 @@ export class MailService {
     const template = templates[safeLocale];
 
     await this.resend.emails.send({
-      from: 'TodoQuest <no-reply@chuzly.app>',
+      from: 'TodoQuest <no-reply@soultype.app>',
       to: email,
       subject: template.subject,
       html: template.html,
