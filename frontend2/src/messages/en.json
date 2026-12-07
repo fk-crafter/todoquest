@@ -1,0 +1,665 @@
+{
+  "Onboarding": {
+    "validation": {
+      "minLength": "Username must be at least 2 characters",
+      "maxLength": "Username is too long (max 15)",
+      "format": "Alphanumeric characters only"
+    },
+    "errors": {
+      "saveFailed": "Error saving data",
+      "alert": "An error occurred, please try again!"
+    },
+    "step1": {
+      "title": "Your Username",
+      "placeholder": "Hero...",
+      "nextButton": "NEXT"
+    },
+    "step2": {
+      "title": "Choose your Hero",
+      "male": "MALE",
+      "female": "FEMALE",
+      "creating": "Creating character..."
+    }
+  },
+  "Profile": {
+    "errors": {
+      "loadProfile": "Error loading profile",
+      "equipItem": "Cannot equip this item.",
+      "updateName": "Error updating username"
+    },
+    "loading": {
+      "authRequired": "Login required...",
+      "loading": "Loading..."
+    },
+    "defaultName": "Hero",
+    "levelTitles": {
+      "novice": "To-Do Novice",
+      "adventurer": "Organized Adventurer",
+      "master": "Quest Master",
+      "hero": "Productivity Hero",
+      "legend": "Living Legend"
+    },
+    "classes": {
+      "archerFemale": "Archer",
+      "archerMale": "Archer",
+      "mage": "Mage",
+      "swordsman": "Swordsman",
+      "unknown": "???"
+    },
+    "ui": {
+      "title": "Hero Sheet",
+      "level": "Level {level}",
+      "xp": "{xp} / {xpToNextLevel} XP",
+      "stats": {
+        "quests": "Quests",
+        "completed": "Done",
+        "efficiency": "Efficiency",
+        "class": "Class"
+      },
+      "sections": {
+        "frames": "🖼️ My Avatar Frames",
+        "themes": "🎨 My Themes",
+        "titles": "👑 My Titles"
+      },
+      "actions": {
+        "equipped": "EQUIPPED",
+        "choose": "EQUIP"
+      }
+    },
+    "metadata": {
+      "themes": {
+        "default": "Classic",
+        "theme_magma": "Magma",
+        "theme_forest": "Forest",
+        "theme_cyber": "Cyberpunk"
+      },
+      "titles": {
+        "default": "Level Rank",
+        "title_rich": "The Bourgeois",
+        "title_slayer": "Slayer",
+        "title_paladin": "Paladin",
+        "title_ninja": "Shadow",
+        "title_legend": "Legend"
+      },
+      "frames": {
+        "default": "Standard",
+        "frame_gold": "Golden Frame",
+        "frame_fire": "Aflame",
+        "frame_neon": "Blue Neon",
+        "frame_emerald": "Emerald"
+      }
+    },
+    "inventory": {
+      "title": "🎒 My Satchel",
+      "freeze": {
+        "name": "Streak Freeze",
+        "desc": "Saves you if you forget."
+      },
+      "dxp": {
+        "name": "Double XP",
+        "desc": "+100% XP for 24h",
+        "active": "Active",
+        "drink": "DRINK",
+        "remaining": "Left: {time}",
+        "timeLeftLabel": "TIME LEFT"
+      },
+      "alerts": {
+        "dxpActivated": "Potion activated! 24h of Double XP!"
+      }
+    }
+  },
+  "Verify": {
+    "status": {
+      "loading": "Verifying...",
+      "success": {
+        "title": "Email Verified!",
+        "description": "Your account is now active.",
+        "redirect": "Redirecting to login..."
+      },
+      "error": {
+        "title": "Verification Failed",
+        "description": "The link is invalid or has expired.",
+        "button": "Back"
+      }
+    },
+    "fallback": "Loading..."
+  },
+  "Progress": {
+    "loading": "Login required...",
+    "welcome": "Welcome, {name} !",
+    "stats": {
+      "level": "Level",
+      "totalXp": "Total XP"
+    },
+    "buttons": {
+      "viewTasks": "VIEW MY QUESTS",
+      "logout": "LOG OUT"
+    },
+    "errors": {
+      "fetch": "Stats error"
+    }
+  },
+  "Register": {
+    "title": "Create an account",
+    "form": {
+      "name": "Username",
+      "email": "Email",
+      "password": "Password",
+      "submitting": "Registering...",
+      "submit": "Register"
+    },
+    "footer": {
+      "hasAccount": "Already have an account?",
+      "login": "Login"
+    },
+    "modal": {
+      "success": "Registration successful! 📧",
+      "sentTo": "A confirmation email has been sent to {email}.",
+      "instruction": "Please click the link in the email to activate your account before logging in.",
+      "backToLogin": "Back to login"
+    },
+    "errors": {
+      "unknown": "An unknown error occurred",
+      "failed": "Registration failed"
+    }
+  },
+  "Settings": {
+    "loading": "Login required...",
+    "header": "Sanctuary of Settings",
+    "audio": {
+      "title": "Sound Ambience",
+      "backgroundMusic": "Background Music",
+      "on": "On",
+      "off": "Off"
+    },
+    "preferences": {
+      "title": "Preferences",
+      "notifications": "Quest Notifications",
+      "comingSoon": "Soon"
+    },
+    "dangerZone": {
+      "title": "Danger Zone",
+      "logout": "Log Out",
+      "deleteAccount": "Delete My Account",
+      "warning": "Warning: This action will erase all your progress."
+    },
+    "deleteModal": {
+      "title": "Danger Zone",
+      "confirm": "Are you absolutely sure?",
+      "description": "This action is <danger>irreversible</danger>. Your level, gold, items and all quests will be permanently deleted.",
+      "cancel": "Cancel",
+      "confirmBtn": "Confirm",
+      "deleting": "Deleting...",
+      "error": "Error while deleting the account."
+    }
+  },
+  "Shop": {
+    "header": {
+      "title": "Shop",
+      "loading": "..."
+    },
+    "tutorial": {
+      "step1": "Welcome to the shop! Here you can buy cool items with your gold. Feel free to look around!"
+    },
+    "treasury": {
+      "title": "Treasury",
+      "packs": {
+        "small": {
+          "name": "Gold Bag",
+          "desc": "Perfect for beginners",
+          "price": "$2.99"
+        },
+        "medium": {
+          "name": "Gold Chest",
+          "desc": "Smart choice (+200 Gold)",
+          "price": "$5.99"
+        },
+        "large": {
+          "name": "Dragon's Treasure",
+          "desc": "Best value (+1000 Gold)",
+          "price": "$12.99"
+        }
+      }
+    },
+    "categories": {
+      "POTION": "Consumables 🧪",
+      "FRAME": "Avatar Frames 🖼️",
+      "TITLE": "Rare Titles 👑",
+      "THEME": "Visual Themes 🎨"
+    },
+    "items": {
+      "potion_freeze": "Streak Freeze (Protects Combo)",
+      "potion_dxp": "Double XP Potion (24h)",
+      "invasion": "Invasion Scroll",
+      "frame_gold": "Golden Frame",
+      "frame_fire": "Aflame",
+      "frame_neon": "Blue Neon",
+      "frame_emerald": "Emerald",
+      "title_slayer": "Slayer",
+      "title_paladin": "Paladin",
+      "title_ninja": "Shadow",
+      "title_rich": "The Wealthy",
+      "title_legend": "Legend",
+      "theme_magma": "Magma",
+      "theme_forest": "Forest",
+      "theme_cyber": "Cyberpunk"
+    },
+    "invasion": {
+      "name": "Invasion Scroll",
+      "description": "Send a monster to attack a friend by surprise!",
+      "buy": "Buy (200 Gold)"
+    },
+    "invasionModal": {
+      "title": "Choose a victim",
+      "empty": "You don't have any friends to attack yet!",
+      "send": "Send Invasion ⚔️",
+      "cancel": "Cancel",
+      "success": "Invasion sent successfully!"
+    },
+    "actions": {
+      "owned": "OWNED",
+      "buy": "Buy",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "buying": "Buying...",
+      "awesome": "Awesome!"
+    },
+    "modals": {
+      "confirm": {
+        "title": "Confirmation",
+        "question": "Do you want to buy {name} ?"
+      },
+      "success": {
+        "title": "Loot Acquired!",
+        "shareTitle": "LEGENDARY LOOT!",
+        "shareMessage": "I just got {name} on TodoQuest!"
+      },
+      "comingSoon": {
+        "title": "Coming Soon...",
+        "message": "The payment system is being built by our goblins.",
+        "subMessage": "Come back later!"
+      },
+      "error": {
+        "title": "Error",
+        "default": "Purchase failed"
+      }
+    }
+  },
+  "Success": {
+    "loading": "Login required...",
+    "header": {
+      "title": "Trophy Room",
+      "description": "Complete tasks of different difficulties to unlock these legendary titles."
+    },
+    "tabs": {
+      "ALL": "General",
+      "EASY": "EASY",
+      "MEDIUM": "MEDIUM",
+      "HARD": "HARD",
+      "EPIC": "EPIC"
+    },
+    "empty": "No achievements in this category.",
+    "modal": {
+      "title": "Achievement Details",
+      "completed": "COMPLETED",
+      "locked": "LOCKED"
+    },
+    "errors": {
+      "user": "User error",
+      "tasks": "Tasks error"
+    },
+    "achievements": {
+      "gen_1": {
+        "label": "🌱 The Journey Begins",
+        "desc": "Complete 1 task"
+      },
+      "gen_2": {
+        "label": "🔥 Confirmed Adventurer",
+        "desc": "Reach level 5"
+      },
+      "gen_3": {
+        "label": "👑 Living Legend",
+        "desc": "Reach level 10"
+      },
+      "easy_1": {
+        "label": "🧹 Cleaner",
+        "desc": "Complete 5 Easy tasks"
+      },
+      "easy_2": {
+        "label": "🏃‍♂️ Morning Routine",
+        "desc": "Complete 20 Easy tasks"
+      },
+      "med_1": {
+        "label": "🛡️ Village Guard",
+        "desc": "Complete 5 Medium tasks"
+      },
+      "med_2": {
+        "label": "🔨 Blacksmith",
+        "desc": "Complete 15 Medium tasks"
+      },
+      "hard_1": {
+        "label": "👹 Troll Hunter",
+        "desc": "Complete 3 Hard tasks"
+      },
+      "hard_2": {
+        "label": "🌋 Survivor",
+        "desc": "Complete 10 Hard tasks"
+      },
+      "epic_1": {
+        "label": "🐉 Dragon Slayer",
+        "desc": "Complete 1 Epic task"
+      },
+      "epic_2": {
+        "label": "🌌 Productive King",
+        "desc": "Complete 5 Epic tasks"
+      }
+    }
+  },
+  "Tasks": {
+    "loading": "Login required",
+    "errors": { "tasks": "Tasks error" },
+    "achievementUnlocked": "Achievement Unlocked!",
+    "levelUp": "🎉 Congratulations! You have reached level {level}!",
+    "timeModal": {
+      "title": "Time spent on task",
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Min",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "invalidDuration": "Invalid duration!"
+    },
+    "editModal": {
+      "title": "Edit Quest",
+      "taskTitle": "Title",
+      "description": "Description",
+      "difficulty": "Difficulty",
+      "save": "Save"
+    },
+    "tutorial": {
+      "step1": "O valiant hero, welcome to TodoQuest!",
+      "step2": "Turn your chores into epics: every task is a quest.",
+      "step3": "Choose the difficulty to earn more experience (XP).",
+      "step4": "You earn Gold 🪙 by logging in daily (starting tomorrow!), and by completing quests based on their difficulty.",
+      "step5": "Use the Pencil ✏️ to edit a quest along the way.",
+      "step6": "Now it's your turn, your destiny awaits!",
+      "step7": "Starting tomorrow, you can claim 25 gold coins each day you log in. For now, let's create your first quest!",
+      "step8": "Let's create your first quest! Add a task at the top of the screen to continue.",
+      "step9": "Perfect! Now, validate your task by clicking on the yellow validation icon to the right of its name to earn your XP and Gold.",
+      "step10": "Congratulations! You now know the basics. Now, click 'Shop' on the left menu to discover what you can buy!",
+      "next": "Next",
+      "finish": "Finish"
+    },
+    "main": {
+      "title": "Your Quests",
+      "todo": "To Do",
+      "noTodo": "No pending quests.",
+      "completed": "Completed Quests",
+      "noCompleted": "No completed quests yet.",
+      "peacefulVillage": "The village is at peace... for now."
+    },
+    "taskForm": {
+      "titlePlaceholder": "Task Title",
+      "descPlaceholder": "Description (optional)",
+      "difficultyLabel": "Difficulty & Reward:",
+      "difficulties": {
+        "EASY": "Easy (10 XP)",
+        "MEDIUM": "Medium (30 XP)",
+        "HARD": "Hard (50 XP)",
+        "EPIC": "Epic (100 XP)"
+      },
+      "submitting": "Adding...",
+      "submit": "Add Quest"
+    },
+    "taskItem": {
+      "time": {
+        "days": "d",
+        "hours": "h",
+        "mins": "min",
+        "spent": "⏱ Time spent: "
+      },
+      "badges": {
+        "EASY": "Easy (+10 XP)",
+        "MEDIUM": "Medium (+30 XP)",
+        "HARD": "Hard (+50 XP)",
+        "EPIC": "Epic (+100 XP)"
+      }
+    },
+    "statsSection": {
+      "level": "Level {level}"
+    },
+    "Monster": {
+      "invasion": "INVASION!",
+      "title": "Goblin Thief",
+      "description": "This monster is patrolling around your camp. Complete tasks to deal damage to it!",
+      "hp": "HP",
+      "timeLeft": "Time left:",
+      "victory": "Monster defeated! You win!",
+      "close": "Close",
+      "fled": "The monster fled...",
+      "stolen": "It stole {gold} Gold from your camp!",
+      "monsterWarning": "⚠️ INVASION FROM {name} ⚠️"
+    }
+  },
+  "Sidebar": {
+    "fallbackName": "Hero",
+    "fallbackClass": "Adventurer",
+    "level": "Lvl {level}",
+    "nav": {
+      "tasks": "Personal Quests",
+      "profile": "Hero Sheet",
+      "shop": "Shop",
+      "success": "Achievements",
+      "settings": "Sanctuary of Settings",
+      "friends": "The Tavern"
+    },
+    "back": "Back",
+    "classes": {
+      "ADVENTURER": "Adventurer",
+      "WARRIOR": "Warrior",
+      "MAGE": "Mage",
+      "ARCHER": "Archer"
+    }
+  },
+  "Hero": {
+    "subtitle": "Turn your tasks into adventures!",
+    "cta": "Start the adventure",
+    "scroll": "Scroll to discover"
+  },
+  "Auth": {
+    "title": "Authentication",
+    "globalError": "Incorrect email or password",
+    "form": {
+      "email": "Email",
+      "password": "Password",
+      "submitting": "Logging in...",
+      "submit": "Login"
+    },
+    "social": {
+      "github": "Login with GitHub",
+      "google": "Login with Google"
+    },
+    "footer": {
+      "noAccount": "No account?",
+      "register": "Create an account"
+    },
+    "backToHome": "Back to Home"
+  },
+  "ClassSelection": {
+    "guide": {
+      "title": "Adventure Guide",
+      "dialogue1": "Halt there, {name}! I've been watching you since the beginning...",
+      "dialogue2": "You are no longer a simple adventurer. Your soul craves more power. It is time for you to choose your true path!",
+      "button": "I AM READY!"
+    },
+    "selection": {
+      "title": "Choose your Destiny",
+      "transformation": "TRANSFORMING...",
+      "action": "BECOME {className}",
+      "placeholder": "CHOOSE A CLASS"
+    },
+    "options": {
+      "ARCHER": {
+        "male": "Archer",
+        "female": "Archer",
+        "desc": "Master of distance, fast and precise."
+      },
+      "MAGE": {
+        "male": "Mage",
+        "female": "Sorceress",
+        "desc": "Manipulates the elements to destroy enemies."
+      },
+      "SWORDSMAN": {
+        "male": "Swordsman",
+        "female": "Swordswoman",
+        "desc": "Close-quarters fighter, resilient and powerful."
+      }
+    },
+    "error": "An error occurred. Try again!"
+  },
+  "InstallPWA": {
+    "button": "Install App",
+    "modal": {
+      "title": "Install the App",
+      "description": "Install TodoQuest on your home screen to play in full screen!",
+      "step1": {
+        "title": "1. Tap Share",
+        "desc": "The square icon with an arrow, at the bottom of Safari or in the Chrome menu."
+      },
+      "step2": {
+        "title": "2. Add to Home Screen",
+        "desc": "Look for \"Add to Home Screen\"."
+      },
+      "close": "OK, I got it"
+    }
+  },
+  "Share": {
+    "card": {
+      "level": "LVL {level}",
+      "site": "to-doquest.vercel.app"
+    },
+    "actions": {
+      "share": "Share Image",
+      "generating": "Generating...",
+      "download": "DL",
+      "twitter": "Post",
+      "linkedin": "Post"
+    },
+    "notifications": {
+      "successTitle": "Success",
+      "infoTitle": "Info",
+      "imageCopied": "Image copied! Use 'Paste' in your post.",
+      "imageDownloaded": "Image downloaded! Add it to your post.",
+      "errorGen": "Error during generation",
+      "errorDownload": "Error during download"
+    }
+  },
+  "Admin": {
+    "title": "Administration Panel",
+    "subtitle": "Player Management",
+    "loading": "Loading archives...",
+    "error": "Error fetching players.",
+    "unauthorized": "Access denied. You are not the Dungeon Master.",
+    "table": {
+      "player": "Player",
+      "email": "Email",
+      "stats": "Level / XP",
+      "class": "Class",
+      "role": "Role",
+      "joined": "Joined"
+    }
+  },
+  "DailyReward": {
+    "title": "Daily Reward!",
+    "description": "Congratulations Adventurer! Here is your daily gold to help you on your quests.",
+    "baseAmount": "+25 Gold",
+    "streak": "🔥 Streak: {days} Days",
+    "claim": "Claim Treasure",
+    "success": "Loot added to your purse!",
+    "error": "Could not open the chest.",
+    "close": "Close",
+    "danger": {
+      "title": "ATTENTION !",
+      "description": "You missed a day of adventure! Your <highlight>{streak}-day</highlight> combo is about to break.",
+      "useFreeze": "UTILISER UN GEL (Reste: {count})",
+      "noFreeze": "Tu n'as pas de Gel en stock...",
+      "loseStreak": "TANT PIS, JE PERDS LE COMBO",
+      "saved": "Combo sauvé !",
+      "lost": "Combo perdu..."
+    }
+  },
+
+  "NotFound": {
+    "title": "Page Not Found",
+    "message": "Oops! The page you're looking for seems to have gotten lost in the digital cosmos. Maybe it's on another quest?",
+    "backToHome": "Back to Home"
+  },
+  "Landing": {
+    "problemTitle": "Your brain craves ",
+    "problemHighlight": "Dopamine.",
+    "readyTitle": "Ready to start your quest?",
+    "problemDesc": "Standard to-do lists are cold, boring, and often forgotten. TodoQuest turns your daily chores into a true retro RPG. Earn XP, hoard Gold, and defeat the dreadful Procrastination monster every time you check off a task!",
+    "step1Title": "1. The Quest Grimoire",
+    "step1Desc": "Dishes, workout, reading... Turn your real-life chores into epic missions. No more excuses to push it to tomorrow.",
+    "step2Title": "2. Defeat the Bosses",
+    "step2Desc": "Monsters are invading your camp! Complete your tasks to deal damage before the timer runs out and loot their treasure.",
+    "step3Title": "3. Level Up & Customize",
+    "step3Desc": "Gather XP and spend your gold in the secret shop. Unlock noble titles, animated frames, and unique themes.",
+    "socialTitle": "The Guild Wall",
+    "socialSubtitle": "Join the adventurers who have already defeated their laziness.",
+    "review1": "\"This app is really fun, it’s a brilliant idea.\"",
+    "author1": "- AsyaAimLive",
+    "review2": "\"I love it, it feels very good.\"",
+    "author2": "- TrippyBlocks",
+    "review3": "\"It’s so cool and retro.\"",
+    "author3": "- Venedictpalmer",
+    "review4": "\"THIS IS A GREAT IDEA, it’s AMAZING.\"",
+    "author4": "- Borkkito",
+    "review5": "\"It’s pretty cool, the art’s style good.\"",
+    "author5": "- Desperate_Sky9997",
+    "bottomCta": "Start the Adventure",
+    "faq": {
+      "title": "The Question Tavern",
+      "subtitle": "Everything you need to know before starting your quest.",
+      "q1": "Is TodoQuest free?",
+      "a1": "Yes! The main adventure is 100% free. You can complete quests, fight bosses, and level up without spending a single copper coin. The shop offers optional cosmetics to support the project.",
+      "q2": "How is it different from a normal to-do list?",
+      "a2": "Dopamine! Instead of just crossing out text, every task gives you XP and Gold. You get a real sense of progression, combos to maintain, and bosses to defeat. It's a game where you are the hero.",
+      "q3": "Can I play with my friends?",
+      "a3": "Absolutely! In 'The Tavern', you can add your friends, compare your stats, and even buy Invasion Scrolls to send surprise monster attacks their way! (A co-op Guild system is also coming very soon).",
+      "q4": "Can I use it on my phone?",
+      "a4": "Absolutely. TodoQuest works perfectly on mobile. You can even install it on your home screen to always have it in your pocket like a real app!"
+    }
+  },
+  "Metadata": {
+    "title": "TodoQuest | Turn your life into an RPG",
+    "description": "The gamified productivity app. Earn XP, level up, and collect gear by completing your daily tasks.",
+    "ogDescription": "Stop procrastinating. Earn XP for every completed task!",
+    "twitterDescription": "Earn XP by completing your daily tasks."
+  },
+  "Friends": {
+    "title": "The Tavern",
+    "search": "Search",
+    "myFriends": "My Friends",
+    "requests": "Requests",
+    "searchPlaceholder": "Ex: Arthur#1234",
+    "searchBtn": "Search",
+    "noResults": "No adventurer found.",
+    "addFriend": "Add",
+    "requestSent": "Request sent!",
+    "accept": "Accept",
+    "decline": "Decline",
+    "remove": "Remove",
+    "noFriends": "You don't have any friends yet. Search for adventurers!",
+    "noRequests": "No pending requests.",
+    "level": "Lvl",
+    "errors": {
+      "fetch": "Error while loading."
+    },
+    "profileModal": {
+      "tasksCompleted": "Completed Quests",
+      "memberSince": "Member since",
+      "close": "Close"
+    }
+  }
+}
