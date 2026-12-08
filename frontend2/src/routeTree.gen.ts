@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
 import { Route as LocaleAuthRouteImport } from './routes/$locale/auth'
+import { Route as LocaleRegisterRouteImport } from './routes/$locale/register'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const LocaleAuthRoute = LocaleAuthRouteImport.update({
   path: '/$locale/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocaleRegisterRoute = LocaleRegisterRouteImport.update({
+  id: '/$locale/register',
+  path: '/$locale/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -38,12 +44,14 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$locale/auth': typeof LocaleAuthRoute
+  '/$locale/register': typeof LocaleRegisterRoute
   '/$locale/': typeof LocaleIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$locale/auth': typeof LocaleAuthRoute
+  '/$locale/register': typeof LocaleRegisterRoute
   '/$locale': typeof LocaleIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
@@ -51,20 +59,29 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$locale/auth': typeof LocaleAuthRoute
+  '/$locale/register': typeof LocaleRegisterRoute
   '/$locale/': typeof LocaleIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$locale/auth' | '/$locale/' | '/api/auth/$'
+  fullPaths:
+    '/' | '/$locale/auth' | '/$locale/register' | '/$locale/' | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$locale/auth' | '/$locale' | '/api/auth/$'
-  id: '__root__' | '/' | '/$locale/auth' | '/$locale/' | '/api/auth/$'
+  to: '/' | '/$locale/auth' | '/$locale/register' | '/$locale' | '/api/auth/$'
+  id:
+    | '__root__'
+    | '/'
+    | '/$locale/auth'
+    | '/$locale/register'
+    | '/$locale/'
+    | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LocaleAuthRoute: typeof LocaleAuthRoute
+  LocaleRegisterRoute: typeof LocaleRegisterRoute
   LocaleIndexRoute: typeof LocaleIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
@@ -92,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleAuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$locale/register': {
+      id: '/$locale/register'
+      path: '/$locale/register'
+      fullPath: '/$locale/register'
+      preLoaderRoute: typeof LocaleRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -105,6 +129,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LocaleAuthRoute: LocaleAuthRoute,
+  LocaleRegisterRoute: LocaleRegisterRoute,
   LocaleIndexRoute: LocaleIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
