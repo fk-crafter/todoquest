@@ -21,6 +21,7 @@ import { Route as LocaleRegisterRouteImport } from './routes/$locale/register'
 import { Route as LocaleSettingsRouteImport } from './routes/$locale/settings'
 import { Route as LocaleShopRouteImport } from './routes/$locale/shop'
 import { Route as LocaleSuccessRouteImport } from './routes/$locale/success'
+import { Route as LocaleTasksRouteImport } from './routes/$locale/tasks'
 import { Route as LocaleVerifyRouteImport } from './routes/$locale/verify'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
@@ -84,6 +85,11 @@ const LocaleSuccessRoute = LocaleSuccessRouteImport.update({
   path: '/$locale/success',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocaleTasksRoute = LocaleTasksRouteImport.update({
+  id: '/$locale/tasks',
+  path: '/$locale/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LocaleVerifyRoute = LocaleVerifyRouteImport.update({
   id: '/$locale/verify',
   path: '/$locale/verify',
@@ -107,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/$locale/settings': typeof LocaleSettingsRoute
   '/$locale/shop': typeof LocaleShopRoute
   '/$locale/success': typeof LocaleSuccessRoute
+  '/$locale/tasks': typeof LocaleTasksRoute
   '/$locale/verify': typeof LocaleVerifyRoute
   '/$locale/': typeof LocaleIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -123,6 +130,7 @@ export interface FileRoutesByTo {
   '/$locale/settings': typeof LocaleSettingsRoute
   '/$locale/shop': typeof LocaleShopRoute
   '/$locale/success': typeof LocaleSuccessRoute
+  '/$locale/tasks': typeof LocaleTasksRoute
   '/$locale/verify': typeof LocaleVerifyRoute
   '/$locale': typeof LocaleIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -140,6 +148,7 @@ export interface FileRoutesById {
   '/$locale/settings': typeof LocaleSettingsRoute
   '/$locale/shop': typeof LocaleShopRoute
   '/$locale/success': typeof LocaleSuccessRoute
+  '/$locale/tasks': typeof LocaleTasksRoute
   '/$locale/verify': typeof LocaleVerifyRoute
   '/$locale/': typeof LocaleIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
     | '/$locale/settings'
     | '/$locale/shop'
     | '/$locale/success'
+    | '/$locale/tasks'
     | '/$locale/verify'
     | '/$locale/'
     | '/api/auth/$'
@@ -174,6 +184,7 @@ export interface FileRouteTypes {
     | '/$locale/settings'
     | '/$locale/shop'
     | '/$locale/success'
+    | '/$locale/tasks'
     | '/$locale/verify'
     | '/$locale'
     | '/api/auth/$'
@@ -190,6 +201,7 @@ export interface FileRouteTypes {
     | '/$locale/settings'
     | '/$locale/shop'
     | '/$locale/success'
+    | '/$locale/tasks'
     | '/$locale/verify'
     | '/$locale/'
     | '/api/auth/$'
@@ -207,6 +219,7 @@ export interface RootRouteChildren {
   LocaleSettingsRoute: typeof LocaleSettingsRoute
   LocaleShopRoute: typeof LocaleShopRoute
   LocaleSuccessRoute: typeof LocaleSuccessRoute
+  LocaleTasksRoute: typeof LocaleTasksRoute
   LocaleVerifyRoute: typeof LocaleVerifyRoute
   LocaleIndexRoute: typeof LocaleIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -298,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleSuccessRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$locale/tasks': {
+      id: '/$locale/tasks'
+      path: '/$locale/tasks'
+      fullPath: '/$locale/tasks'
+      preLoaderRoute: typeof LocaleTasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$locale/verify': {
       id: '/$locale/verify'
       path: '/$locale/verify'
@@ -327,6 +347,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocaleSettingsRoute: LocaleSettingsRoute,
   LocaleShopRoute: LocaleShopRoute,
   LocaleSuccessRoute: LocaleSuccessRoute,
+  LocaleTasksRoute: LocaleTasksRoute,
   LocaleVerifyRoute: LocaleVerifyRoute,
   LocaleIndexRoute: LocaleIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
