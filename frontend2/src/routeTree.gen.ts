@@ -18,6 +18,7 @@ import { Route as LocaleOnboardingRouteImport } from './routes/$locale/onboardin
 import { Route as LocaleProgressRouteImport } from './routes/$locale/progress'
 import { Route as LocaleRegisterRouteImport } from './routes/$locale/register'
 import { Route as LocaleSettingsRouteImport } from './routes/$locale/settings'
+import { Route as LocaleShopRouteImport } from './routes/$locale/shop'
 import { Route as LocaleSuccessRouteImport } from './routes/$locale/success'
 import { Route as LocaleVerifyRouteImport } from './routes/$locale/verify'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -67,6 +68,11 @@ const LocaleSettingsRoute = LocaleSettingsRouteImport.update({
   path: '/$locale/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocaleShopRoute = LocaleShopRouteImport.update({
+  id: '/$locale/shop',
+  path: '/$locale/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LocaleSuccessRoute = LocaleSuccessRouteImport.update({
   id: '/$locale/success',
   path: '/$locale/success',
@@ -92,6 +98,7 @@ export interface FileRoutesByFullPath {
   '/$locale/progress': typeof LocaleProgressRoute
   '/$locale/register': typeof LocaleRegisterRoute
   '/$locale/settings': typeof LocaleSettingsRoute
+  '/$locale/shop': typeof LocaleShopRoute
   '/$locale/success': typeof LocaleSuccessRoute
   '/$locale/verify': typeof LocaleVerifyRoute
   '/$locale/': typeof LocaleIndexRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByTo {
   '/$locale/progress': typeof LocaleProgressRoute
   '/$locale/register': typeof LocaleRegisterRoute
   '/$locale/settings': typeof LocaleSettingsRoute
+  '/$locale/shop': typeof LocaleShopRoute
   '/$locale/success': typeof LocaleSuccessRoute
   '/$locale/verify': typeof LocaleVerifyRoute
   '/$locale': typeof LocaleIndexRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/$locale/progress': typeof LocaleProgressRoute
   '/$locale/register': typeof LocaleRegisterRoute
   '/$locale/settings': typeof LocaleSettingsRoute
+  '/$locale/shop': typeof LocaleShopRoute
   '/$locale/success': typeof LocaleSuccessRoute
   '/$locale/verify': typeof LocaleVerifyRoute
   '/$locale/': typeof LocaleIndexRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/$locale/progress'
     | '/$locale/register'
     | '/$locale/settings'
+    | '/$locale/shop'
     | '/$locale/success'
     | '/$locale/verify'
     | '/$locale/'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/$locale/progress'
     | '/$locale/register'
     | '/$locale/settings'
+    | '/$locale/shop'
     | '/$locale/success'
     | '/$locale/verify'
     | '/$locale'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/$locale/progress'
     | '/$locale/register'
     | '/$locale/settings'
+    | '/$locale/shop'
     | '/$locale/success'
     | '/$locale/verify'
     | '/$locale/'
@@ -180,6 +192,7 @@ export interface RootRouteChildren {
   LocaleProgressRoute: typeof LocaleProgressRoute
   LocaleRegisterRoute: typeof LocaleRegisterRoute
   LocaleSettingsRoute: typeof LocaleSettingsRoute
+  LocaleShopRoute: typeof LocaleShopRoute
   LocaleSuccessRoute: typeof LocaleSuccessRoute
   LocaleVerifyRoute: typeof LocaleVerifyRoute
   LocaleIndexRoute: typeof LocaleIndexRoute
@@ -251,6 +264,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleSettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$locale/shop': {
+      id: '/$locale/shop'
+      path: '/$locale/shop'
+      fullPath: '/$locale/shop'
+      preLoaderRoute: typeof LocaleShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$locale/success': {
       id: '/$locale/success'
       path: '/$locale/success'
@@ -284,6 +304,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocaleProgressRoute: LocaleProgressRoute,
   LocaleRegisterRoute: LocaleRegisterRoute,
   LocaleSettingsRoute: LocaleSettingsRoute,
+  LocaleShopRoute: LocaleShopRoute,
   LocaleSuccessRoute: LocaleSuccessRoute,
   LocaleVerifyRoute: LocaleVerifyRoute,
   LocaleIndexRoute: LocaleIndexRoute,
