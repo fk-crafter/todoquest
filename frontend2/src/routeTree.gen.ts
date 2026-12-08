@@ -11,10 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
+import { Route as LocaleAdminRouteImport } from './routes/$locale/admin'
 import { Route as LocaleAuthRouteImport } from './routes/$locale/auth'
 import { Route as LocaleOnboardingRouteImport } from './routes/$locale/onboarding'
 import { Route as LocaleProgressRouteImport } from './routes/$locale/progress'
 import { Route as LocaleRegisterRouteImport } from './routes/$locale/register'
+import { Route as LocaleSettingsRouteImport } from './routes/$locale/settings'
 import { Route as LocaleVerifyRouteImport } from './routes/$locale/verify'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
@@ -26,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const LocaleIndexRoute = LocaleIndexRouteImport.update({
   id: '/$locale/',
   path: '/$locale/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleAdminRoute = LocaleAdminRouteImport.update({
+  id: '/$locale/admin',
+  path: '/$locale/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocaleAuthRoute = LocaleAuthRouteImport.update({
@@ -48,6 +55,11 @@ const LocaleRegisterRoute = LocaleRegisterRouteImport.update({
   path: '/$locale/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocaleSettingsRoute = LocaleSettingsRouteImport.update({
+  id: '/$locale/settings',
+  path: '/$locale/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LocaleVerifyRoute = LocaleVerifyRouteImport.update({
   id: '/$locale/verify',
   path: '/$locale/verify',
@@ -61,20 +73,24 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$locale/admin': typeof LocaleAdminRoute
   '/$locale/auth': typeof LocaleAuthRoute
   '/$locale/onboarding': typeof LocaleOnboardingRoute
   '/$locale/progress': typeof LocaleProgressRoute
   '/$locale/register': typeof LocaleRegisterRoute
+  '/$locale/settings': typeof LocaleSettingsRoute
   '/$locale/verify': typeof LocaleVerifyRoute
   '/$locale/': typeof LocaleIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$locale/admin': typeof LocaleAdminRoute
   '/$locale/auth': typeof LocaleAuthRoute
   '/$locale/onboarding': typeof LocaleOnboardingRoute
   '/$locale/progress': typeof LocaleProgressRoute
   '/$locale/register': typeof LocaleRegisterRoute
+  '/$locale/settings': typeof LocaleSettingsRoute
   '/$locale/verify': typeof LocaleVerifyRoute
   '/$locale': typeof LocaleIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -82,10 +98,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$locale/admin': typeof LocaleAdminRoute
   '/$locale/auth': typeof LocaleAuthRoute
   '/$locale/onboarding': typeof LocaleOnboardingRoute
   '/$locale/progress': typeof LocaleProgressRoute
   '/$locale/register': typeof LocaleRegisterRoute
+  '/$locale/settings': typeof LocaleSettingsRoute
   '/$locale/verify': typeof LocaleVerifyRoute
   '/$locale/': typeof LocaleIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -94,30 +112,36 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$locale/admin'
     | '/$locale/auth'
     | '/$locale/onboarding'
     | '/$locale/progress'
     | '/$locale/register'
+    | '/$locale/settings'
     | '/$locale/verify'
     | '/$locale/'
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$locale/admin'
     | '/$locale/auth'
     | '/$locale/onboarding'
     | '/$locale/progress'
     | '/$locale/register'
+    | '/$locale/settings'
     | '/$locale/verify'
     | '/$locale'
     | '/api/auth/$'
   id:
     | '__root__'
     | '/'
+    | '/$locale/admin'
     | '/$locale/auth'
     | '/$locale/onboarding'
     | '/$locale/progress'
     | '/$locale/register'
+    | '/$locale/settings'
     | '/$locale/verify'
     | '/$locale/'
     | '/api/auth/$'
@@ -125,10 +149,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LocaleAdminRoute: typeof LocaleAdminRoute
   LocaleAuthRoute: typeof LocaleAuthRoute
   LocaleOnboardingRoute: typeof LocaleOnboardingRoute
   LocaleProgressRoute: typeof LocaleProgressRoute
   LocaleRegisterRoute: typeof LocaleRegisterRoute
+  LocaleSettingsRoute: typeof LocaleSettingsRoute
   LocaleVerifyRoute: typeof LocaleVerifyRoute
   LocaleIndexRoute: typeof LocaleIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -148,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/$locale'
       fullPath: '/$locale/'
       preLoaderRoute: typeof LocaleIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/admin': {
+      id: '/$locale/admin'
+      path: '/$locale/admin'
+      fullPath: '/$locale/admin'
+      preLoaderRoute: typeof LocaleAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$locale/auth': {
@@ -178,6 +211,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleRegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$locale/settings': {
+      id: '/$locale/settings'
+      path: '/$locale/settings'
+      fullPath: '/$locale/settings'
+      preLoaderRoute: typeof LocaleSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$locale/verify': {
       id: '/$locale/verify'
       path: '/$locale/verify'
@@ -197,10 +237,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LocaleAdminRoute: LocaleAdminRoute,
   LocaleAuthRoute: LocaleAuthRoute,
   LocaleOnboardingRoute: LocaleOnboardingRoute,
   LocaleProgressRoute: LocaleProgressRoute,
   LocaleRegisterRoute: LocaleRegisterRoute,
+  LocaleSettingsRoute: LocaleSettingsRoute,
   LocaleVerifyRoute: LocaleVerifyRoute,
   LocaleIndexRoute: LocaleIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
