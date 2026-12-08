@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
 import { Route as LocaleAuthRouteImport } from './routes/$locale/auth'
+import { Route as LocaleOnboardingRouteImport } from './routes/$locale/onboarding'
+import { Route as LocaleProgressRouteImport } from './routes/$locale/progress'
 import { Route as LocaleRegisterRouteImport } from './routes/$locale/register'
 import { Route as LocaleVerifyRouteImport } from './routes/$locale/verify'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -29,6 +31,16 @@ const LocaleIndexRoute = LocaleIndexRouteImport.update({
 const LocaleAuthRoute = LocaleAuthRouteImport.update({
   id: '/$locale/auth',
   path: '/$locale/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleOnboardingRoute = LocaleOnboardingRouteImport.update({
+  id: '/$locale/onboarding',
+  path: '/$locale/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleProgressRoute = LocaleProgressRouteImport.update({
+  id: '/$locale/progress',
+  path: '/$locale/progress',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocaleRegisterRoute = LocaleRegisterRouteImport.update({
@@ -50,6 +62,8 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$locale/auth': typeof LocaleAuthRoute
+  '/$locale/onboarding': typeof LocaleOnboardingRoute
+  '/$locale/progress': typeof LocaleProgressRoute
   '/$locale/register': typeof LocaleRegisterRoute
   '/$locale/verify': typeof LocaleVerifyRoute
   '/$locale/': typeof LocaleIndexRoute
@@ -58,6 +72,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$locale/auth': typeof LocaleAuthRoute
+  '/$locale/onboarding': typeof LocaleOnboardingRoute
+  '/$locale/progress': typeof LocaleProgressRoute
   '/$locale/register': typeof LocaleRegisterRoute
   '/$locale/verify': typeof LocaleVerifyRoute
   '/$locale': typeof LocaleIndexRoute
@@ -67,6 +83,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$locale/auth': typeof LocaleAuthRoute
+  '/$locale/onboarding': typeof LocaleOnboardingRoute
+  '/$locale/progress': typeof LocaleProgressRoute
   '/$locale/register': typeof LocaleRegisterRoute
   '/$locale/verify': typeof LocaleVerifyRoute
   '/$locale/': typeof LocaleIndexRoute
@@ -77,6 +95,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$locale/auth'
+    | '/$locale/onboarding'
+    | '/$locale/progress'
     | '/$locale/register'
     | '/$locale/verify'
     | '/$locale/'
@@ -85,6 +105,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$locale/auth'
+    | '/$locale/onboarding'
+    | '/$locale/progress'
     | '/$locale/register'
     | '/$locale/verify'
     | '/$locale'
@@ -93,6 +115,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$locale/auth'
+    | '/$locale/onboarding'
+    | '/$locale/progress'
     | '/$locale/register'
     | '/$locale/verify'
     | '/$locale/'
@@ -102,6 +126,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LocaleAuthRoute: typeof LocaleAuthRoute
+  LocaleOnboardingRoute: typeof LocaleOnboardingRoute
+  LocaleProgressRoute: typeof LocaleProgressRoute
   LocaleRegisterRoute: typeof LocaleRegisterRoute
   LocaleVerifyRoute: typeof LocaleVerifyRoute
   LocaleIndexRoute: typeof LocaleIndexRoute
@@ -131,6 +157,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleAuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$locale/onboarding': {
+      id: '/$locale/onboarding'
+      path: '/$locale/onboarding'
+      fullPath: '/$locale/onboarding'
+      preLoaderRoute: typeof LocaleOnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/progress': {
+      id: '/$locale/progress'
+      path: '/$locale/progress'
+      fullPath: '/$locale/progress'
+      preLoaderRoute: typeof LocaleProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$locale/register': {
       id: '/$locale/register'
       path: '/$locale/register'
@@ -158,6 +198,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LocaleAuthRoute: LocaleAuthRoute,
+  LocaleOnboardingRoute: LocaleOnboardingRoute,
+  LocaleProgressRoute: LocaleProgressRoute,
   LocaleRegisterRoute: LocaleRegisterRoute,
   LocaleVerifyRoute: LocaleVerifyRoute,
   LocaleIndexRoute: LocaleIndexRoute,
