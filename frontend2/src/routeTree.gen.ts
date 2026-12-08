@@ -15,6 +15,7 @@ import { Route as LocaleAdminRouteImport } from './routes/$locale/admin'
 import { Route as LocaleAuthRouteImport } from './routes/$locale/auth'
 import { Route as LocaleFriendsRouteImport } from './routes/$locale/friends'
 import { Route as LocaleOnboardingRouteImport } from './routes/$locale/onboarding'
+import { Route as LocaleProfileRouteImport } from './routes/$locale/profile'
 import { Route as LocaleProgressRouteImport } from './routes/$locale/progress'
 import { Route as LocaleRegisterRouteImport } from './routes/$locale/register'
 import { Route as LocaleSettingsRouteImport } from './routes/$locale/settings'
@@ -51,6 +52,11 @@ const LocaleFriendsRoute = LocaleFriendsRouteImport.update({
 const LocaleOnboardingRoute = LocaleOnboardingRouteImport.update({
   id: '/$locale/onboarding',
   path: '/$locale/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleProfileRoute = LocaleProfileRouteImport.update({
+  id: '/$locale/profile',
+  path: '/$locale/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocaleProgressRoute = LocaleProgressRouteImport.update({
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/$locale/auth': typeof LocaleAuthRoute
   '/$locale/friends': typeof LocaleFriendsRoute
   '/$locale/onboarding': typeof LocaleOnboardingRoute
+  '/$locale/profile': typeof LocaleProfileRoute
   '/$locale/progress': typeof LocaleProgressRoute
   '/$locale/register': typeof LocaleRegisterRoute
   '/$locale/settings': typeof LocaleSettingsRoute
@@ -110,6 +117,7 @@ export interface FileRoutesByTo {
   '/$locale/auth': typeof LocaleAuthRoute
   '/$locale/friends': typeof LocaleFriendsRoute
   '/$locale/onboarding': typeof LocaleOnboardingRoute
+  '/$locale/profile': typeof LocaleProfileRoute
   '/$locale/progress': typeof LocaleProgressRoute
   '/$locale/register': typeof LocaleRegisterRoute
   '/$locale/settings': typeof LocaleSettingsRoute
@@ -126,6 +134,7 @@ export interface FileRoutesById {
   '/$locale/auth': typeof LocaleAuthRoute
   '/$locale/friends': typeof LocaleFriendsRoute
   '/$locale/onboarding': typeof LocaleOnboardingRoute
+  '/$locale/profile': typeof LocaleProfileRoute
   '/$locale/progress': typeof LocaleProgressRoute
   '/$locale/register': typeof LocaleRegisterRoute
   '/$locale/settings': typeof LocaleSettingsRoute
@@ -143,6 +152,7 @@ export interface FileRouteTypes {
     | '/$locale/auth'
     | '/$locale/friends'
     | '/$locale/onboarding'
+    | '/$locale/profile'
     | '/$locale/progress'
     | '/$locale/register'
     | '/$locale/settings'
@@ -158,6 +168,7 @@ export interface FileRouteTypes {
     | '/$locale/auth'
     | '/$locale/friends'
     | '/$locale/onboarding'
+    | '/$locale/profile'
     | '/$locale/progress'
     | '/$locale/register'
     | '/$locale/settings'
@@ -173,6 +184,7 @@ export interface FileRouteTypes {
     | '/$locale/auth'
     | '/$locale/friends'
     | '/$locale/onboarding'
+    | '/$locale/profile'
     | '/$locale/progress'
     | '/$locale/register'
     | '/$locale/settings'
@@ -189,6 +201,7 @@ export interface RootRouteChildren {
   LocaleAuthRoute: typeof LocaleAuthRoute
   LocaleFriendsRoute: typeof LocaleFriendsRoute
   LocaleOnboardingRoute: typeof LocaleOnboardingRoute
+  LocaleProfileRoute: typeof LocaleProfileRoute
   LocaleProgressRoute: typeof LocaleProgressRoute
   LocaleRegisterRoute: typeof LocaleRegisterRoute
   LocaleSettingsRoute: typeof LocaleSettingsRoute
@@ -241,6 +254,13 @@ declare module '@tanstack/react-router' {
       path: '/$locale/onboarding'
       fullPath: '/$locale/onboarding'
       preLoaderRoute: typeof LocaleOnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/profile': {
+      id: '/$locale/profile'
+      path: '/$locale/profile'
+      fullPath: '/$locale/profile'
+      preLoaderRoute: typeof LocaleProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$locale/progress': {
@@ -301,6 +321,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocaleAuthRoute: LocaleAuthRoute,
   LocaleFriendsRoute: LocaleFriendsRoute,
   LocaleOnboardingRoute: LocaleOnboardingRoute,
+  LocaleProfileRoute: LocaleProfileRoute,
   LocaleProgressRoute: LocaleProgressRoute,
   LocaleRegisterRoute: LocaleRegisterRoute,
   LocaleSettingsRoute: LocaleSettingsRoute,
