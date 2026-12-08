@@ -1,6 +1,6 @@
 # ⚔️ TodoQuest
 
-> Transforme tes tâches quotidiennes en une véritable aventure RPG.
+> Turn your daily tasks into a full-fledged RPG adventure.
 
 [![Live Demo](https://img.shields.io/badge/Live-to--doquest.vercel.app-2563EB?style=for-the-badge&logo=vercel&logoColor=white)](https://to-doquest.vercel.app)
 [![TanStack Start](https://img.shields.io/badge/TanStack_Start-React_19-00B4D8?style=for-the-badge&logo=react&logoColor=white)](https://tanstack.com/start)
@@ -10,53 +10,53 @@
 
 ---
 
-## ✨ Fonctionnalités
+## ✨ Features
 
-- **Système de Quêtes & Difficultés** : crée, organise (drag & drop), édite et valide tes tâches (`EASY`, `MEDIUM`, `HARD`, `EPIC`) avec suivi du temps passé.
-- **Progression RPG** : gagne de l'XP et de l'or, monte de niveau et débloque ta classe au niveau 20 (**Archer**, **Mage**, **Swordsman**).
-- **Boutique & Personnalisation** : achète des cadres d'avatar, titres, thèmes visuels (`Magma`, `Forest`, `Cyber`), potions **Double XP** et **Streak Freezes** (paiements via **Polar**).
-- **Invasions & Amis** : ajoute tes amis via leur `#userTag`, consulte leur profil et envoie des monstres envahir leur camp.
-- **Streaks, Récompenses Quotidiennes & Succès** : maintiens ta série active et débloque des trophées partageables en image.
-- **Multilingue & Ambiance Rétro** : interface **FR / EN**, style pixel-art (`Press Start 2P`), effets sonores, musique d'ambiance et support **PWA**.
-- **Authentification complète** : Email/Mot de passe (avec vérification par mail **Resend**), **Google OAuth** et **GitHub OAuth**.
+- **Quests & Difficulty System**: create, reorder (drag & drop), edit, and complete tasks (`EASY`, `MEDIUM`, `HARD`, `EPIC`) with time-spent tracking.
+- **RPG Progression**: earn XP and gold, level up, and unlock your class at level 20 (**Archer**, **Mage**, **Swordsman**).
+- **Shop & Customization**: purchase avatar frames, titles, visual themes (`Magma`, `Forest`, `Cyber`), **Double XP** potions, and **Streak Freezes** (payments powered by **Polar**).
+- **Friends & Monster Invasions**: add friends via their `#userTag`, inspect their profiles, and send monsters to invade their camp.
+- **Streaks, Daily Rewards & Achievements**: keep your daily streak alive and unlock shareable achievement cards.
+- **Multilingual & Retro Atmosphere**: **EN / FR** interface, pixel-art aesthetic (`Press Start 2P`), sound effects, background music, and **PWA** support.
+- **Full Authentication**: Email/Password (with **Resend** email verification), **Google OAuth**, and **GitHub OAuth**.
 
 ---
 
-## 🛠️ Stack Technique
+## 🛠️ Tech Stack
 
-| Couche | Technologies |
+| Layer | Technologies |
 | :--- | :--- |
 | **Frontend** | TanStack Start, React 19, Vite 8, Nitro, Tailwind CSS v4, TanStack Query, GSAP, Motion, `@dnd-kit`, React Hook Form + Zod |
 | **Backend** | NestJS 11, Prisma, PostgreSQL, Passport + JWT, bcrypt, `class-validator` |
-| **Services** | Resend (emails), Polar (paiements & webhooks), Vercel (frontend), Railway (backend & DB) |
+| **Services** | Resend (emails), Polar (payments & webhooks), Vercel (frontend), Railway (backend & database) |
 
 ---
 
-## 📁 Architecture du projet
+## 📁 Project Structure
 
 ```text
 todoquest/
-├── frontend/          # Application TanStack Start (React 19 + Vite 8 + Tailwind v4)
-│   ├── public/        # Sprites pixel-art, sons, manifest PWA
+├── frontend/          # TanStack Start app (React 19 + Vite 8 + Tailwind v4)
+│   ├── public/        # Pixel-art sprites, audio assets, PWA manifest
 │   └── src/
 │       ├── components/
 │       ├── context/
-│       ├── lib/       # Auth, i18n, utils
-│       ├── messages/  # Dictionnaires FR / EN
-│       └── routes/    # Routes localisées ($locale/*) + API OAuth (/api/auth/$)
-└── backend/           # API REST NestJS + Prisma
-    ├── prisma/        # Schéma & migrations PostgreSQL
-    └── src/           # Modules auth, users, tasks, friends, mail, prisma
+│       ├── lib/       # Auth, i18n, utilities
+│       ├── messages/  # EN / FR translation dictionaries
+│       └── routes/    # Localized routes ($locale/*) + OAuth API (/api/auth/$)
+└── backend/           # NestJS + Prisma REST API
+    ├── prisma/        # PostgreSQL schema & migrations
+    └── src/           # auth, users, tasks, friends, mail, prisma modules
 ```
 
 ---
 
-## 🚀 Lancer en local
+## 🚀 Run Locally
 
-### Prérequis
+### Prerequisites
 - **Node.js** 20+
 - **pnpm**
-- Une base **PostgreSQL**
+- A **PostgreSQL** database
 
 ### 1. Backend
 ```bash
@@ -67,7 +67,7 @@ pnpm prisma migrate dev
 pnpm run start:dev
 ```
 
-Variables d'environnement principales (`backend/.env`) :
+Key environment variables (`backend/.env`):
 ```env
 DATABASE_URL="postgresql://..."
 JWT_SECRET="..."
@@ -85,7 +85,7 @@ pnpm install
 pnpm dev
 ```
 
-Variables d'environnement principales (`frontend/.env`) :
+Key environment variables (`frontend/.env`):
 ```env
 VITE_BACKEND_URL="http://localhost:5001"
 BACKEND_URL="http://localhost:5001"
@@ -96,4 +96,4 @@ GOOGLE_CLIENT_ID="..."
 GOOGLE_CLIENT_SECRET="..."
 ```
 
-L'application est ensuite accessible sur `http://localhost:3000`.
+The app will be available at `http://localhost:3000`.
