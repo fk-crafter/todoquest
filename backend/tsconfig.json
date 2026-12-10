@@ -15,7 +15,12 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "esModuleInterop": true,
-    "moduleResolution": "node"
+    "moduleResolution": "node",
+    "paths": {
+      "@polar-sh/sdk/2026-10": [
+        "./node_modules/@polar-sh/sdk/dist/2026-10/index.d.cts"
+      ]
+    }
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]

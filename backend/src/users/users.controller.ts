@@ -13,7 +13,7 @@ import {
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-import { Polar } from '@polar-sh/sdk';
+import { createPolar, type Polar } from '@polar-sh/sdk/2026-10';
 import { Request } from 'express';
 import { createHmac } from 'crypto';
 
@@ -51,8 +51,8 @@ export class UsersController {
   private polar: Polar;
 
   constructor(private readonly usersService: UsersService) {
-    this.polar = new Polar({
-      accessToken: process.env.POLAR_ACCESS_TOKEN,
+    this.polar = createPolar({
+      accessToken: process.env.POLAR_ACCESS_TOKEN || '',
     });
   }
 
@@ -180,7 +180,7 @@ export class UsersController {
     try {
       const checkout = await this.polar.checkouts.create({
         products: [polarProductId],
-        successUrl: `${process.env.FRONTEND_URL}/shop?success=true`,
+        success_url: `${process.env.FRONTEND_URL}/shop?success=true`,
         metadata: { userId: userId.toString() },
       });
       return { url: checkout.url };
