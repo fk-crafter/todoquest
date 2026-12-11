@@ -132,6 +132,13 @@ export class UsersService {
         user.monsterEndTime = newEndTime;
         user.nextInvasionTime = null;
         user.monsterSenderName = pendingInvasion.senderName;
+
+        void this.notifications.sendToUser(userId, {
+          title: '💀 Invasion en cours !',
+          body: `${pendingInvasion.senderName} a envoyé un monstre attaquer ton camp ! Complète tes tâches pour le vaincre.`,
+          url: '/fr/tasks',
+          tag: 'todoquest-invasion',
+        });
       } else if (!user.nextInvasionTime || user.nextInvasionTime <= now) {
         const newEndTime = new Date(now.getTime() + 12 * 60 * 60 * 1000);
 
@@ -151,6 +158,13 @@ export class UsersService {
         user.monsterEndTime = newEndTime;
         user.nextInvasionTime = null;
         user.monsterSenderName = null;
+
+        void this.notifications.sendToUser(userId, {
+          title: '👹 Alerte Invasion !',
+          body: 'Un monstre attaque ton camp ! Complète tes tâches avant qu’il ne vole ton or.',
+          url: '/fr/tasks',
+          tag: 'todoquest-invasion',
+        });
       }
     }
 

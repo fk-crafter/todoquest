@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import * as webpush from 'web-push';
 import { PrismaService } from '../prisma/prisma.service';
 import { SubscribeDto } from './dto/subscribe.dto';
@@ -11,8 +11,9 @@ export interface PushPayload {
 }
 
 @Injectable()
-export class NotificationsService {
+export class NotificationsService implements OnModuleInit, OnModuleDestroy {
   private isConfigured = false;
+  private invasionInterval?: ReturnType<typeof setInterval>;
 
   constructor(private readonly prisma: PrismaService) {
     const publicKey = process.env.VAPID_PUBLIC_KEY;
@@ -22,6 +23,63 @@ export class NotificationsService {
     if (publicKey && privateKey) {
       webpush.setVapidDetails(subject, publicKey, privateKey);
       this.isConfigured = true;
+    }
+  }
+
+  onModuleInit() {
+    this.invasionInterval = setInterval(
+      () => {
+        void this.triggerDueAutoInvasions();
+      },
+      5 * 60 * 1000,
+    );
+  }
+
+  onModuleDestroy() {
+    if (this.invasionInterval) {
+      clearInterval(this.invasionInterval);
+    }
+  }
+
+  private async triggerDueAutoInvasions() {
+    if (!this.isConfigured) return;
+
+    const now = new Date();
+    const dueUsers = await this.prisma.user.findMany({
+      where: {
+        monsterHp: null,
+        nextInvasionTime: { lte: now },
+        pushSubscriptions: { some: {} },
+      },
+      select: { id: true },
+    });
+
+    const newEndTime = new Date(now.getTime() + 12 * 60 * 60 * 1000);
+
+    for (const user of dueUsers) {
+      const updated = await this.prisma.user.updateMany({
+        where: {
+          id: user.id,
+          monsterHp: null,
+          nextInvasionTime: { lte: now },
+        },
+        data: {
+          monsterHp: 100,
+          monsterMaxHp: 100,
+          monsterEndTime: newEndTime,
+          nextInvasionTime: null,
+          monsterSenderName: null,
+        },
+      });
+
+      if (updated.count > 0) {
+        await this.sendToUser(user.id, {
+          title: '👹 Alerte Invasion !',
+          body: 'Un monstre attaque ton camp ! Complète tes tâches avant qu’il ne vole ton or.',
+          url: '/fr/tasks',
+          tag: 'todoquest-invasion',
+        });
+      }
     }
   }
 
