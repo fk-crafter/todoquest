@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
+import toast from 'react-hot-toast'
 import FriendProfileModal from '@/components/friends/FriendProfileModal'
 import Sidebar from '@/components/Sidebar'
 import { useSession } from '@/lib/auth'
@@ -146,11 +147,11 @@ function FriendsPage() {
       }
     },
     onSuccess: () => {
-      alert(t('requestSent'))
+      toast.success(t('requestSent'))
       setSearchResult(null)
       void queryClient.invalidateQueries({ queryKey: ['sent-friend-requests'] })
     },
-    onError: (err: Error) => alert(err.message),
+    onError: (err: Error) => toast.error(err.message),
   })
 
   const acceptMutation = useMutation({

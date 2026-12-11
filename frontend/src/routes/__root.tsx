@@ -5,6 +5,7 @@ import {
   Scripts,
   useRouterState,
 } from '@tanstack/react-router'
+import { Toaster } from 'react-hot-toast'
 import MusicToggleButton from '@/components/MusicToggleButton'
 import OnboardingGuard from '@/components/OnboardingGuard'
 import QueryProvider from '@/components/QueryProvider'
@@ -93,6 +94,40 @@ function RootComponent() {
             </SessionWrapper>
           </AudioProvider>
           <RegisterServiceWorker />
+          <Toaster
+            position="top-center"
+            toastOptions={{
+              duration: 3500,
+              style: {
+                background: '#111827',
+                color: '#f3f4f6',
+                border: '1px solid #374151',
+                borderRadius: '12px',
+                padding: '12px 16px',
+                fontSize: '12px',
+                fontFamily: 'system-ui, -apple-system, sans-serif',
+                boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.5)',
+              },
+              success: {
+                style: {
+                  border: '1px solid rgba(34, 197, 94, 0.45)',
+                },
+                iconTheme: {
+                  primary: '#22c55e',
+                  secondary: '#111827',
+                },
+              },
+              error: {
+                style: {
+                  border: '1px solid rgba(239, 68, 68, 0.45)',
+                },
+                iconTheme: {
+                  primary: '#ef4444',
+                  secondary: '#111827',
+                },
+              },
+            }}
+          />
         </I18nProvider>
         <Scripts />
       </body>
