@@ -4,10 +4,14 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { NotificationsService } from '../notifications/notifications.service';
 
 @Injectable()
 export class FriendsService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private notifications: NotificationsService,
+  ) {}
 
   async sendFriendRequest(requesterId: string, targetId: string) {
     if (requesterId === targetId) {
@@ -34,13 +38,27 @@ export class FriendsService {
       );
     }
 
-    return this.prisma.friendship.create({
+    const friendship = await this.prisma.friendship.create({
       data: {
         requesterId,
         addresseeId: targetId,
         status: 'PENDING',
       },
     });
+
+    const requester = await this.prisma.user.findUnique({
+      where: { id: requesterId },
+      select: { name: true },
+    });
+
+    void this.notifications.sendToUser(targetId, {
+      title: '👥 Nouvelle demande d’ami',
+      body: `${requester?.name || 'Un aventurier'} souhaite t’ajouter dans sa guilde !`,
+      url: '/fr/friends',
+      tag: 'todoquest-friend-request',
+    });
+
+    return friendship;
   }
 
   async acceptFriendRequest(userId: string, friendshipId: string) {
@@ -52,10 +70,24 @@ export class FriendsService {
       throw new BadRequestException('Demande invalide ou introuvable.');
     }
 
-    return this.prisma.friendship.update({
+    const updated = await this.prisma.friendship.update({
       where: { id: friendshipId },
       data: { status: 'ACCEPTED' },
     });
+
+    const accepter = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { name: true },
+    });
+
+    void this.notifications.sendToUser(friendship.requesterId, {
+      title: '🎉 Demande d’ami acceptée',
+      body: `${accepter?.name || 'Un aventurier'} a accepté ta demande d’ami !`,
+      url: '/fr/friends',
+      tag: 'todoquest-friend-accepted',
+    });
+
+    return updated;
   }
 
   async removeFriend(userId: string, friendshipId: string) {

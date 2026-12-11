@@ -4,6 +4,7 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { NotificationsService } from '../notifications/notifications.service';
 
 interface UpdateUserDto {
   name?: string;
@@ -15,7 +16,10 @@ interface UpdateUserDto {
 
 @Injectable()
 export class UsersService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private notifications: NotificationsService,
+  ) {}
 
   async getProfile(userId: string) {
     const user = await this.prisma.user.findUnique({
@@ -596,8 +600,15 @@ export class UsersService {
         monsterMaxHp: 100,
         monsterEndTime: newEndTime,
         nextInvasionTime: null,
-        monsterSenderName: attackerName, // <-- ET CORRECTION ICI
+        monsterSenderName: attackerName,
       },
+    });
+
+    void this.notifications.sendToUser(targetId, {
+      title: '💀 Invasion en cours !',
+      body: `${attackerName} a envoyé un monstre attaquer ton camp ! Complète tes tâches pour le vaincre.`,
+      url: '/fr/tasks',
+      tag: 'todoquest-invasion',
     });
 
     return {

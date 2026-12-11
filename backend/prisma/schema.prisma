@@ -62,8 +62,9 @@ model User {
   doubleXpPotions     Int       @default(0) 
 
   userTag          String?
-  sentRequests     Friendship[] @relation("SentRequests")
-  receivedRequests Friendship[] @relation("ReceivedRequests")
+  sentRequests      Friendship[]       @relation("SentRequests")
+  receivedRequests  Friendship[]       @relation("ReceivedRequests")
+  pushSubscriptions PushSubscription[]
 }
 
 model Task {
@@ -125,4 +126,15 @@ model PendingInvasion {
   createdAt   DateTime @default(now())
 
   target      User     @relation("TargetInvasions", fields: [targetId], references: [id], onDelete: Cascade)
+}
+
+model PushSubscription {
+  id        String   @id @default(uuid())
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

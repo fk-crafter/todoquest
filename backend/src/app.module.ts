@@ -5,6 +5,7 @@ import { AuthModule } from './auth/auth.module';
 import { TasksModule } from './tasks/tasks.module';
 import { UsersModule } from './users/users.module';
 import { FriendsModule } from './friends/friends.module';
+import { NotificationsModule } from './notifications/notifications.module';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { FriendsModule } from './friends/friends.module';
     TasksModule,
     UsersModule,
     FriendsModule,
+    NotificationsModule,
   ],
 })
 export class AppModule {}
