@@ -1,6 +1,7 @@
 import type { UseMutationResult } from '@tanstack/react-query'
 import {
   Check,
+  Copy,
   Loader2,
   Pencil,
   Scroll,
@@ -9,6 +10,7 @@ import {
   Trophy,
   X,
 } from 'lucide-react'
+import { useState } from 'react'
 import StatCard from '@/components/profile/StatCard'
 import { useTranslations } from '@/lib/i18n'
 
@@ -16,6 +18,7 @@ interface ProfileCardProps {
   user: {
     equippedTitle?: string | null
     class?: string | null
+    userTag?: string | null
   } | null
   currentName: string
   avatarUrl: string
@@ -57,6 +60,14 @@ export default function ProfileCard({
   updateNameMutation,
 }: ProfileCardProps) {
   const t = useTranslations('Profile')
+  const [copiedTag, setCopiedTag] = useState(false)
+
+  const handleCopyTag = () => {
+    if (!user?.userTag) return
+    void navigator.clipboard.writeText(`${currentName}#${user.userTag}`)
+    setCopiedTag(true)
+    setTimeout(() => setCopiedTag(false), 2000)
+  }
 
   return (
     <div className="bg-gray-800 border-4 border-gray-600 rounded-xl p-6 shadow-2xl relative overflow-hidden">
@@ -121,6 +132,22 @@ export default function ProfileCard({
                   <Pencil size={16} />
                 </button>
               </div>
+            )}
+
+            {user?.userTag && (
+              <button
+                type="button"
+                onClick={handleCopyTag}
+                className="mt-1 inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-yellow-400 transition-colors cursor-pointer"
+                title="Copier ton tag"
+              >
+                <span>#{user.userTag}</span>
+                {copiedTag ? (
+                  <Check size={12} className="text-green-400" />
+                ) : (
+                  <Copy size={12} />
+                )}
+              </button>
             )}
 
             <span

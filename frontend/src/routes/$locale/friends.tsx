@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import {
   Check,
+  Copy,
   Loader2,
   Search,
   UserCheck,
@@ -52,6 +53,29 @@ function FriendsPage() {
   const [searchResult, setSearchResult] = useState<FriendSummary | null>(null)
   const [searchError, setSearchError] = useState('')
   const [selectedFriendId, setSelectedFriendId] = useState<string | null>(null)
+  const [copiedMyTag, setCopiedMyTag] = useState(false)
+
+  const { data: myProfile } = useQuery<{
+    name?: string | null
+    userTag?: string | null
+  }>({
+    queryKey: ['profile'],
+    queryFn: async () => {
+      const res = await fetch(`${BACKEND_URL}/api/users/me`, {
+        headers: { Authorization: `Bearer ${session?.accessToken}` },
+      })
+      if (!res.ok) throw new Error('Erreur profil')
+      return res.json()
+    },
+    enabled: !!session?.accessToken,
+  })
+
+  const handleCopyMyTag = () => {
+    if (!myProfile?.name || !myProfile?.userTag) return
+    void navigator.clipboard.writeText(`${myProfile.name}#${myProfile.userTag}`)
+    setCopiedMyTag(true)
+    setTimeout(() => setCopiedMyTag(false), 2000)
+  }
 
   const { data: friends = [], isLoading: loadingFriends } = useQuery<
     FriendEntry[]
@@ -170,9 +194,30 @@ function FriendsPage() {
       <Sidebar />
 
       <main className="flex-1 p-4 md:p-8 flex flex-col max-w-4xl mx-auto w-full mt-12 md:mt-0">
-        <h1 className="text-2xl md:text-3xl font-bold mb-6 text-yellow-400 flex items-center gap-3">
-          <Users size={32} /> {t('title')}
-        </h1>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+          <h1 className="text-2xl md:text-3xl font-bold text-yellow-400 flex items-center gap-3">
+            <Users size={32} /> {t('title')}
+          </h1>
+
+          {myProfile?.name && myProfile?.userTag && (
+            <button
+              type="button"
+              onClick={handleCopyMyTag}
+              className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 border-2 border-gray-600 hover:border-yellow-500 px-3 py-2 rounded-lg text-xs transition-all cursor-pointer self-start sm:self-auto"
+              title="Copier ton tag"
+            >
+              <span className="text-gray-400">Mon tag :</span>
+              <span className="text-yellow-400 font-bold">
+                {myProfile.name}#{myProfile.userTag}
+              </span>
+              {copiedMyTag ? (
+                <Check size={14} className="text-green-400" />
+              ) : (
+                <Copy size={14} className="text-gray-400" />
+              )}
+            </button>
+          )}
+        </div>
 
         <div className="flex gap-2 mb-6 bg-gray-800 p-2 rounded-lg border border-gray-700 overflow-x-auto">
           {(
