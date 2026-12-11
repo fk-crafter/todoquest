@@ -30,6 +30,11 @@ export class FriendsController {
     return this.friendsService.getPendingRequests(req.user.id);
   }
 
+  @Get('requests/sent')
+  getSentRequests(@Req() req: RequestWithUser) {
+    return this.friendsService.getSentRequests(req.user.id);
+  }
+
   @Post('request')
   sendRequest(@Req() req: RequestWithUser, @Body('targetId') targetId: string) {
     return this.friendsService.sendFriendRequest(req.user.id, targetId);

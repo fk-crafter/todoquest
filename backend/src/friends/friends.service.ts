@@ -128,6 +128,27 @@ export class FriendsService {
     });
   }
 
+  async getSentRequests(userId: string) {
+    return this.prisma.friendship.findMany({
+      where: {
+        requesterId: userId,
+        status: 'PENDING',
+      },
+      include: {
+        addressee: {
+          select: {
+            id: true,
+            name: true,
+            userTag: true,
+            level: true,
+            class: true,
+            image: true,
+          },
+        },
+      },
+    });
+  }
+
   async getFriendsList(userId: string) {
     const friendships = await this.prisma.friendship.findMany({
       where: {

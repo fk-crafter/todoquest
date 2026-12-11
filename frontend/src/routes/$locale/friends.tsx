@@ -37,6 +37,11 @@ interface FriendRequestEntry {
   requester: FriendSummary
 }
 
+interface SentFriendRequestEntry {
+  id: string
+  addressee: FriendSummary
+}
+
 export const Route = createFileRoute('/$locale/friends')({
   component: FriendsPage,
 })
@@ -105,6 +110,20 @@ function FriendsPage() {
     enabled: !!session?.accessToken,
   })
 
+  const { data: sentRequests = [], isLoading: loadingSentRequests } = useQuery<
+    SentFriendRequestEntry[]
+  >({
+    queryKey: ['sent-friend-requests'],
+    queryFn: async () => {
+      const res = await fetch(`${BACKEND_URL}/api/friends/requests/sent`, {
+        headers: { Authorization: `Bearer ${session?.accessToken}` },
+      })
+      if (!res.ok) throw new Error('Erreur requêtes envoyées')
+      return res.json()
+    },
+    enabled: !!session?.accessToken,
+  })
+
   const sendRequestMutation = useMutation({
     mutationFn: async (targetId: string) => {
       const res = await fetch(`${BACKEND_URL}/api/friends/request`, {
@@ -123,6 +142,7 @@ function FriendsPage() {
     onSuccess: () => {
       alert(t('requestSent'))
       setSearchResult(null)
+      void queryClient.invalidateQueries({ queryKey: ['sent-friend-requests'] })
     },
     onError: (err: Error) => alert(err.message),
   })
@@ -141,6 +161,7 @@ function FriendsPage() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['friends'] })
       void queryClient.invalidateQueries({ queryKey: ['friend-requests'] })
+      void queryClient.invalidateQueries({ queryKey: ['sent-friend-requests'] })
     },
   })
 
@@ -158,6 +179,7 @@ function FriendsPage() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['friends'] })
       void queryClient.invalidateQueries({ queryKey: ['friend-requests'] })
+      void queryClient.invalidateQueries({ queryKey: ['sent-friend-requests'] })
     },
   })
 
@@ -315,62 +337,119 @@ function FriendsPage() {
         )}
 
         {activeTab === 'REQUESTS' && (
-          <div className="space-y-3">
-            {loadingRequests ? (
-              <Loader2
-                className="animate-spin mx-auto text-blue-500 my-10"
-                size={32}
-              />
-            ) : requests.length === 0 ? (
-              <p className="text-center text-gray-500 my-10">
-                {t('noRequests')}
-              </p>
-            ) : (
-              requests.map((req) => (
-                <div
-                  key={req.id}
-                  className="bg-gray-800 border-2 border-blue-900/50 p-4 rounded-lg flex flex-col md:flex-row items-center justify-between gap-4"
-                >
-                  <div className="flex items-center gap-4 w-full md:w-auto">
-                    <div className="w-12 h-12 bg-gray-700 rounded-full border border-gray-600 overflow-hidden">
-                      <img
-                        src={`/${req.requester.image || 'char-male.png'}`}
-                        alt="avatar"
-                        className="w-full h-full object-cover"
-                        style={{ imageRendering: 'pixelated' }}
-                      />
+          <div className="space-y-6">
+            <div className="space-y-3">
+              <h2 className="text-xs sm:text-sm font-bold text-blue-400 uppercase tracking-wider">
+                Reçues ({requests.length})
+              </h2>
+              {loadingRequests ? (
+                <Loader2
+                  className="animate-spin mx-auto text-blue-500 my-6"
+                  size={28}
+                />
+              ) : requests.length === 0 ? (
+                <p className="text-center text-gray-500 text-xs my-6">
+                  {t('noRequests')}
+                </p>
+              ) : (
+                requests.map((req) => (
+                  <div
+                    key={req.id}
+                    className="bg-gray-800 border-2 border-blue-900/50 p-4 rounded-lg flex flex-col md:flex-row items-center justify-between gap-4"
+                  >
+                    <div className="flex items-center gap-3 w-full md:w-auto min-w-0">
+                      <div className="w-12 h-12 bg-gray-700 rounded-full border border-gray-600 overflow-hidden shrink-0">
+                        <img
+                          src={`/${req.requester.image || 'char-male.png'}`}
+                          alt="avatar"
+                          className="w-full h-full object-cover"
+                          style={{ imageRendering: 'pixelated' }}
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-bold text-white text-sm truncate">
+                          {req.requester.name}{' '}
+                          <span className="text-gray-500 text-xs">
+                            #{req.requester.userTag}
+                          </span>
+                        </p>
+                        <p className="text-[10px] text-yellow-400">
+                          {t('level')} {req.requester.level}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="font-bold text-white">
-                        {req.requester.name}{' '}
-                        <span className="text-gray-500 text-xs">
-                          #{req.requester.userTag}
-                        </span>
-                      </p>
-                      <p className="text-[10px] text-yellow-400">
-                        {t('level')} {req.requester.level}
-                      </p>
+                    <div className="flex gap-2 w-full md:w-auto">
+                      <button
+                        onClick={() => acceptMutation.mutate(req.id)}
+                        disabled={acceptMutation.isPending}
+                        className="flex-1 md:flex-none flex items-center justify-center gap-1 px-4 py-2 bg-green-600 hover:bg-green-500 text-white font-bold rounded text-xs"
+                      >
+                        <Check size={16} /> {t('accept')}
+                      </button>
+                      <button
+                        onClick={() => removeMutation.mutate(req.id)}
+                        disabled={removeMutation.isPending}
+                        className="flex-1 md:flex-none flex items-center justify-center gap-1 px-4 py-2 bg-gray-700 hover:bg-red-600 text-white font-bold rounded text-xs"
+                      >
+                        <X size={16} /> {t('decline')}
+                      </button>
                     </div>
                   </div>
-                  <div className="flex gap-2 w-full md:w-auto">
-                    <button
-                      onClick={() => acceptMutation.mutate(req.id)}
-                      disabled={acceptMutation.isPending}
-                      className="flex-1 md:flex-none flex items-center justify-center gap-1 px-4 py-2 bg-green-600 hover:bg-green-500 text-white font-bold rounded text-xs"
-                    >
-                      <Check size={16} /> {t('accept')}
-                    </button>
+                ))
+              )}
+            </div>
+
+            <div className="space-y-3 border-t border-gray-800 pt-5">
+              <h2 className="text-xs sm:text-sm font-bold text-yellow-400 uppercase tracking-wider">
+                Envoyées ({sentRequests.length})
+              </h2>
+              {loadingSentRequests ? (
+                <Loader2
+                  className="animate-spin mx-auto text-yellow-500 my-6"
+                  size={28}
+                />
+              ) : sentRequests.length === 0 ? (
+                <p className="text-center text-gray-500 text-xs my-6">
+                  Aucune demande envoyée en attente.
+                </p>
+              ) : (
+                sentRequests.map((req) => (
+                  <div
+                    key={req.id}
+                    className="bg-gray-800 border-2 border-gray-700 p-4 rounded-lg flex flex-col sm:flex-row items-center justify-between gap-3"
+                  >
+                    <div className="flex items-center gap-3 w-full sm:w-auto min-w-0">
+                      <div className="w-12 h-12 bg-gray-700 rounded-full border border-gray-600 overflow-hidden shrink-0">
+                        <img
+                          src={`/${req.addressee.image || 'char-male.png'}`}
+                          alt="avatar"
+                          className="w-full h-full object-cover"
+                          style={{ imageRendering: 'pixelated' }}
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-bold text-white text-sm truncate">
+                          {req.addressee.name}{' '}
+                          <span className="text-gray-500 text-xs">
+                            #{req.addressee.userTag}
+                          </span>
+                        </p>
+                        <p className="text-[10px] text-gray-400">
+                          {t('level')} {req.addressee.level} • En attente
+                        </p>
+                      </div>
+                    </div>
                     <button
                       onClick={() => removeMutation.mutate(req.id)}
                       disabled={removeMutation.isPending}
-                      className="flex-1 md:flex-none flex items-center justify-center gap-1 px-4 py-2 bg-gray-700 hover:bg-red-600 text-white font-bold rounded text-xs"
+                      className="w-full sm:w-auto flex items-center justify-center gap-1 px-4 py-2 bg-gray-700 hover:bg-red-600 text-white font-bold rounded text-xs shrink-0"
                     >
-                      <X size={16} /> {t('decline')}
+                      <X size={15} /> Annuler
                     </button>
                   </div>
-                </div>
-              ))
-            )}
+                ))
+              )}
+            </div>
           </div>
         )}
 
