@@ -17,13 +17,21 @@ type AudioContextType = {
   playSfx: (src: string) => void
 }
 
+const AUDIO_ENABLED_KEY = 'todoquest_audio_enabled'
+const AUDIO_VOLUME_KEY = 'todoquest_audio_volume'
+
 const AudioContext = createContext<AudioContextType | undefined>(undefined)
 
 export const AudioProvider = ({ children }: { children: ReactNode }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  const isPlayingRef = useRef(false)
   const [isPlaying, setIsPlaying] = useState(false)
   const [source, setSource] = useState('/title-sound.wav')
-  const [volume, setVolume] = useState(0.5)
+  const [volume, setVolumeState] = useState(0.5)
+
+  useEffect(() => {
+    isPlayingRef.current = isPlaying
+  }, [isPlaying])
 
   useEffect(() => {
     const nav = navigator as Navigator & {
@@ -33,6 +41,20 @@ export const AudioProvider = ({ children }: { children: ReactNode }) => {
       try {
         nav.audioSession.type = 'ambient'
       } catch {}
+    }
+
+    const savedEnabled = localStorage.getItem(AUDIO_ENABLED_KEY)
+    const savedVolume = localStorage.getItem(AUDIO_VOLUME_KEY)
+
+    if (savedVolume !== null) {
+      const parsed = Number(savedVolume)
+      if (!Number.isNaN(parsed) && parsed >= 0 && parsed <= 1) {
+        setVolumeState(parsed)
+      }
+    }
+
+    if (savedEnabled === 'true') {
+      setIsPlaying(true)
     }
   }, [])
 
@@ -47,11 +69,8 @@ export const AudioProvider = ({ children }: { children: ReactNode }) => {
     audio.volume = volume
     audioRef.current = audio
 
-    if (isPlaying) {
-      audio
-        .play()
-        .then(() => {})
-        .catch((err) => console.log('Autoplay blocked:', err))
+    if (isPlayingRef.current) {
+      audio.play().catch(() => {})
     }
 
     return () => {
@@ -68,22 +87,51 @@ export const AudioProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     if (!audioRef.current) return
 
-    if (isPlaying) {
-      audioRef.current.play().catch((err) => console.log('Play error', err))
-    } else {
+    if (!isPlaying) {
       audioRef.current.pause()
+      return
+    }
+
+    let cleanupUnlock: (() => void) | undefined
+
+    audioRef.current.play().catch(() => {
+      const unlock = () => {
+        if (isPlayingRef.current && audioRef.current) {
+          audioRef.current.play().catch(() => {})
+        }
+        window.removeEventListener('pointerdown', unlock)
+        window.removeEventListener('keydown', unlock)
+      }
+      window.addEventListener('pointerdown', unlock, { once: true })
+      window.addEventListener('keydown', unlock, { once: true })
+      cleanupUnlock = () => {
+        window.removeEventListener('pointerdown', unlock)
+        window.removeEventListener('keydown', unlock)
+      }
+    })
+
+    return () => {
+      cleanupUnlock?.()
     }
   }, [isPlaying])
 
+  const setVolume = (vol: number) => {
+    setVolumeState(vol)
+    localStorage.setItem(AUDIO_VOLUME_KEY, String(vol))
+  }
+
   const toggleMusic = () => {
-    setIsPlaying(!isPlaying)
+    setIsPlaying((prev) => {
+      const next = !prev
+      localStorage.setItem(AUDIO_ENABLED_KEY, String(next))
+      return next
+    })
   }
 
   const stopMusic = () => {
     if (audioRef.current) {
       audioRef.current.pause()
       audioRef.current.currentTime = 0
-      setIsPlaying(false)
     }
   }
 
