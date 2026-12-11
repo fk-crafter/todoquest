@@ -53,7 +53,7 @@ export class FriendsService {
 
     void this.notifications.sendToUser(targetId, {
       title: '👥 Nouvelle demande d’ami',
-      body: `${requester?.name || 'Un aventurier'} souhaite t’ajouter dans sa guilde !`,
+      body: `${requester?.name || 'Un aventurier'} t’a envoyé une demande d’ami !`,
       url: '/fr/friends',
       tag: 'todoquest-friend-request',
     });

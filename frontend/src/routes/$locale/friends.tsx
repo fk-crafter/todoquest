@@ -193,33 +193,34 @@ function FriendsPage() {
     <div className="min-h-screen flex bg-gray-900 text-white font-press">
       <Sidebar />
 
-      <main className="flex-1 p-4 md:p-8 flex flex-col max-w-4xl mx-auto w-full mt-12 md:mt-0">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
-          <h1 className="text-2xl md:text-3xl font-bold text-yellow-400 flex items-center gap-3">
-            <Users size={32} /> {t('title')}
+      <main className="flex-1 px-4 pb-8 pt-16 md:p-8 flex flex-col max-w-4xl mx-auto w-full min-w-0">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-yellow-400 flex items-center gap-2.5">
+            <Users className="w-6 h-6 sm:w-8 sm:h-8 shrink-0" />
+            <span className="truncate">{t('title')}</span>
           </h1>
 
           {myProfile?.name && myProfile?.userTag && (
             <button
               type="button"
               onClick={handleCopyMyTag}
-              className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 border-2 border-gray-600 hover:border-yellow-500 px-3 py-2 rounded-lg text-xs transition-all cursor-pointer self-start sm:self-auto"
+              className="flex items-center justify-between sm:justify-start gap-2 bg-gray-800 hover:bg-gray-700 border-2 border-gray-600 hover:border-yellow-500 px-3 py-2.5 rounded-lg text-[10px] sm:text-xs transition-all cursor-pointer w-full sm:w-auto min-w-0"
               title="Copier ton tag"
             >
-              <span className="text-gray-400">Mon tag :</span>
-              <span className="text-yellow-400 font-bold">
+              <span className="text-gray-400 shrink-0">Mon tag :</span>
+              <span className="text-yellow-400 font-bold truncate">
                 {myProfile.name}#{myProfile.userTag}
               </span>
               {copiedMyTag ? (
-                <Check size={14} className="text-green-400" />
+                <Check size={14} className="text-green-400 shrink-0" />
               ) : (
-                <Copy size={14} className="text-gray-400" />
+                <Copy size={14} className="text-gray-400 shrink-0" />
               )}
             </button>
           )}
         </div>
 
-        <div className="flex gap-2 mb-6 bg-gray-800 p-2 rounded-lg border border-gray-700 overflow-x-auto">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2 mb-6 bg-gray-800 p-1.5 sm:p-2 rounded-lg border border-gray-700">
           {(
             [
               {
@@ -240,16 +241,16 @@ function FriendsPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded text-xs md:text-sm font-bold transition-all min-w-[120px] ${
+              className={`relative flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 px-1.5 sm:px-4 rounded text-[9px] sm:text-xs md:text-sm font-bold transition-all min-w-0 ${
                 activeTab === tab.id
                   ? 'bg-blue-600 text-white shadow-lg'
                   : 'bg-gray-900 text-gray-400 hover:bg-gray-700'
               }`}
             >
-              <tab.icon size={16} />
-              {tab.label}
+              <tab.icon size={15} className="shrink-0" />
+              <span className="truncate max-w-full">{tab.label}</span>
               {tab.count > 0 && (
-                <span className="bg-red-500 text-white text-[10px] px-1.5 py-0.5 rounded-full">
+                <span className="sm:static absolute top-1 right-1 bg-red-500 text-white text-[9px] px-1.5 py-0.5 rounded-full leading-none">
                   {tab.count}
                 </span>
               )}
@@ -375,33 +376,36 @@ function FriendsPage() {
 
         {activeTab === 'SEARCH' && (
           <div>
-            <form onSubmit={handleSearch} className="flex gap-2 mb-6">
+            <form
+              onSubmit={handleSearch}
+              className="flex flex-col sm:flex-row gap-2 mb-6"
+            >
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t('searchPlaceholder')}
-                className="flex-1 bg-gray-800 border-2 border-gray-600 focus:border-blue-500 p-3 rounded text-white outline-none"
+                className="flex-1 min-w-0 bg-gray-800 border-2 border-gray-600 focus:border-blue-500 p-3 rounded-lg text-xs sm:text-sm text-white outline-none"
               />
               <button
                 type="submit"
-                className="bg-blue-600 hover:bg-blue-500 px-6 font-bold rounded text-white flex items-center gap-2"
+                className="bg-blue-600 hover:bg-blue-500 px-5 py-3 font-bold rounded-lg text-xs sm:text-sm text-white flex items-center justify-center gap-2 shrink-0"
               >
-                <Search size={18} />{' '}
-                <span className="hidden md:inline">{t('searchBtn')}</span>
+                <Search size={16} />
+                <span>{t('searchBtn')}</span>
               </button>
             </form>
 
             {searchError && (
-              <p className="text-red-400 text-center font-bold">
+              <p className="text-red-400 text-center text-xs sm:text-sm font-bold">
                 {searchError}
               </p>
             )}
 
             {searchResult && (
-              <div className="bg-gray-800 border-2 border-blue-500 p-6 rounded-lg flex flex-col md:flex-row items-center justify-between gap-4 animate-in fade-in zoom-in-95">
-                <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 bg-gray-700 rounded-full border-2 border-yellow-400 overflow-hidden">
+              <div className="bg-gray-800 border-2 border-blue-500 p-4 sm:p-6 rounded-lg flex flex-col sm:flex-row items-center justify-between gap-4 animate-in fade-in zoom-in-95">
+                <div className="flex items-center gap-3 sm:gap-4 w-full sm:w-auto min-w-0">
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gray-700 rounded-full border-2 border-yellow-400 overflow-hidden shrink-0">
                     <img
                       src={`/${searchResult.image || 'char-male.png'}`}
                       alt="avatar"
@@ -409,14 +413,14 @@ function FriendsPage() {
                       style={{ imageRendering: 'pixelated' }}
                     />
                   </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-white">
+                  <div className="min-w-0">
+                    <h3 className="text-base sm:text-xl font-bold text-white truncate">
                       {searchResult.name}{' '}
-                      <span className="text-gray-500 text-sm">
+                      <span className="text-gray-500 text-xs sm:text-sm">
                         #{searchResult.userTag}
                       </span>
                     </h3>
-                    <p className="text-yellow-400 text-xs mt-1">
+                    <p className="text-yellow-400 text-[10px] sm:text-xs mt-1">
                       {t('level')} {searchResult.level} • {searchResult.class}
                     </p>
                   </div>
@@ -424,12 +428,12 @@ function FriendsPage() {
                 <button
                   onClick={() => sendRequestMutation.mutate(searchResult.id)}
                   disabled={sendRequestMutation.isPending}
-                  className="w-full md:w-auto px-6 py-3 bg-green-600 hover:bg-green-500 text-white font-bold rounded flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full sm:w-auto px-5 py-3 bg-green-600 hover:bg-green-500 text-white font-bold rounded-lg text-xs sm:text-sm flex items-center justify-center gap-2 disabled:opacity-50 shrink-0"
                 >
                   {sendRequestMutation.isPending ? (
-                    <Loader2 className="animate-spin" size={18} />
+                    <Loader2 className="animate-spin" size={16} />
                   ) : (
-                    <UserPlus size={18} />
+                    <UserPlus size={16} />
                   )}
                   {t('addFriend')}
                 </button>
