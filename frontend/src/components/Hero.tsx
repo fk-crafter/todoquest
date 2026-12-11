@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router'
 import { Gamepad2, Rocket } from 'lucide-react'
 import InstallPWA from '@/components/InstallPWA'
+import { useAudio } from '@/context/AudioContext'
 import { useSession } from '@/lib/auth'
 import { useLocale, useTranslations } from '@/lib/i18n'
 
@@ -9,10 +10,10 @@ export default function Hero() {
   const locale = useLocale()
   const navigate = useNavigate()
   const { status } = useSession()
+  const { playSfx } = useAudio()
 
   const playSound = () => {
-    const clickAudio = new Audio('/click-sound.wav')
-    clickAudio.play().catch(() => {})
+    playSfx('/click-sound.wav')
   }
 
   const handleStart = () => {

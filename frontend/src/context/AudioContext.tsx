@@ -14,6 +14,7 @@ type AudioContextType = {
   stopMusic: () => void
   setMusicSource: (src: string) => void
   setVolume: (vol: number) => void
+  playSfx: (src: string) => void
 }
 
 const AudioContext = createContext<AudioContextType | undefined>(undefined)
@@ -23,6 +24,17 @@ export const AudioProvider = ({ children }: { children: ReactNode }) => {
   const [isPlaying, setIsPlaying] = useState(false)
   const [source, setSource] = useState('/title-sound.wav')
   const [volume, setVolume] = useState(0.5)
+
+  useEffect(() => {
+    const nav = navigator as Navigator & {
+      audioSession?: { type: string }
+    }
+    if (nav.audioSession) {
+      try {
+        nav.audioSession.type = 'ambient'
+      } catch {}
+    }
+  }, [])
 
   useEffect(() => {
     if (audioRef.current) {
@@ -80,6 +92,13 @@ export const AudioProvider = ({ children }: { children: ReactNode }) => {
     setSource(src)
   }
 
+  const playSfx = (src: string) => {
+    if (!isPlaying || volume <= 0) return
+    const sfx = new Audio(src)
+    sfx.volume = volume
+    sfx.play().catch(() => {})
+  }
+
   return (
     <AudioContext.Provider
       value={{
@@ -89,6 +108,7 @@ export const AudioProvider = ({ children }: { children: ReactNode }) => {
         setMusicSource,
         volume,
         setVolume,
+        playSfx,
       }}
     >
       {children}

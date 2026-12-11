@@ -50,7 +50,7 @@ function TasksPage() {
   const t = useTranslations('Tasks')
   const { data: session } = useSession()
   const queryClient = useQueryClient()
-  const { setMusicSource } = useAudio()
+  const { setMusicSource, playSfx } = useAudio()
 
   const [achievementMessage, setAchievementMessage] = useState<{
     label: string
@@ -124,10 +124,10 @@ function TasksPage() {
   )
 
   const playSound = () => {
-    new Audio('/click-sound.wav').play().catch(() => {})
+    playSfx('/click-sound.wav')
   }
   const playLevelUpSound = () => {
-    new Audio('/lvl-up.mp3').play().catch(() => {})
+    playSfx('/lvl-up.mp3')
   }
 
   const { data: tasks = [] } = useQuery<Task[]>({

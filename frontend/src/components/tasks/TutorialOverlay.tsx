@@ -1,3 +1,4 @@
+import { useAudio } from '@/context/AudioContext'
 import { useTranslations } from '@/lib/i18n'
 
 interface TutorialOverlayProps {
@@ -22,6 +23,7 @@ export default function TutorialOverlay({
   onFinish,
 }: TutorialOverlayProps) {
   const t = useTranslations('Tasks')
+  const { playSfx } = useAudio()
 
   if (
     !showTutorial ||
@@ -33,7 +35,7 @@ export default function TutorialOverlay({
   }
 
   const playSound = () => {
-    new Audio('/click-sound.wav').play().catch(() => {})
+    playSfx('/click-sound.wav')
   }
 
   const handleAction = () => {

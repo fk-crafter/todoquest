@@ -10,6 +10,7 @@ import InvasionModal from '@/components/shop/InvasionModal'
 import ShopHeader from '@/components/shop/ShopHeader'
 import ShopItemCard from '@/components/shop/ShopItemCard'
 import RetroModal from '@/components/ui/RetroModal'
+import { useAudio } from '@/context/AudioContext'
 import { useTutorial } from '@/context/TutorialContext'
 import { useSession } from '@/lib/auth'
 import { useTranslations } from '@/lib/i18n'
@@ -24,6 +25,7 @@ function ShopPage() {
   const tTasks = useTranslations('Tasks')
   const { data: session } = useSession()
   const { isTutorialActive, tutorialStep, endTutorial } = useTutorial()
+  const { playSfx } = useAudio()
   const queryClient = useQueryClient()
 
   const [itemToBuy, setItemToBuy] = useState<ShopItem | null>(null)
@@ -189,7 +191,7 @@ function ShopPage() {
             <p className="mb-4">{t('tutorial.step1')}</p>
             <button
               onClick={() => {
-                new Audio('/click-sound.wav').play().catch(() => {})
+                playSfx('/click-sound.wav')
                 endTutorial()
               }}
               className="px-4 py-2 bg-app-accent text-app-bg font-bold rounded hover:opacity-80 cursor-pointer w-full md:w-auto"

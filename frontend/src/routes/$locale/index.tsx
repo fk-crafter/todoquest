@@ -9,6 +9,7 @@ import Hero from '@/components/Hero'
 import HowItWorksSection from '@/components/HowItWorksSection'
 import ProblemSection from '@/components/ProblemSection'
 import SocialProofSection from '@/components/SocialProofSection'
+import { useAudio } from '@/context/AudioContext'
 import { useSession } from '@/lib/auth'
 import { useLocale, useTranslations } from '@/lib/i18n'
 
@@ -25,6 +26,7 @@ function Home() {
   const navigate = useNavigate()
   const locale = useLocale()
   const { status } = useSession()
+  const { playSfx } = useAudio()
   const tLanding = useTranslations('Landing')
 
   useGSAP(
@@ -49,7 +51,7 @@ function Home() {
   )
 
   const handleStart = () => {
-    new Audio('/click-sound.wav').play().catch(() => {})
+    playSfx('/click-sound.wav')
     setTimeout(() => {
       if (status === 'authenticated') {
         void navigate({ to: `/${locale}/tasks` })

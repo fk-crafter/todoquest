@@ -25,7 +25,7 @@ function AuthPage() {
   const t = useTranslations('Auth')
   const locale = useLocale()
   const navigate = useNavigate()
-  const { stopMusic } = useAudio()
+  const { stopMusic, playSfx } = useAudio()
   const [globalError, setGlobalError] = useState('')
 
   const {
@@ -54,8 +54,7 @@ function AuthPage() {
   }
 
   const playSound = () => {
-    const clickAudio = new Audio('/click-sound.wav')
-    clickAudio.play().catch(() => {})
+    playSfx('/click-sound.wav')
   }
 
   return (

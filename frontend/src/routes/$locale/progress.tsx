@@ -17,7 +17,7 @@ function ProgressPage() {
   const locale = useLocale()
   const { data: session, status } = useSession()
   const navigate = useNavigate()
-  const { setMusicSource } = useAudio()
+  const { setMusicSource, playSfx } = useAudio()
 
   const [isLoggingOut, setIsLoggingOut] = useState(false)
 
@@ -47,8 +47,7 @@ function ProgressPage() {
   const level = user?.level || 1
 
   const playSound = () => {
-    const clickAudio = new Audio('/click-sound.wav')
-    clickAudio.play().catch(() => {})
+    playSfx('/click-sound.wav')
   }
 
   const handleLogout = async () => {

@@ -3,6 +3,7 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
+import { useAudio } from '@/context/AudioContext'
 import { useLocale, useTranslations } from '@/lib/i18n'
 import { BACKEND_URL } from '@/lib/utils'
 
@@ -24,6 +25,7 @@ function RegisterPage() {
   const t = useTranslations('Register')
   const locale = useLocale()
   const navigate = useNavigate()
+  const { playSfx } = useAudio()
   const [error, setError] = useState('')
   const [showSuccessModal, setShowSuccessModal] = useState(false)
 
@@ -63,8 +65,7 @@ function RegisterPage() {
   }
 
   const playSound = () => {
-    const clickAudio = new Audio('/click-sound.wav')
-    clickAudio.play().catch(() => {})
+    playSfx('/click-sound.wav')
   }
 
   return (

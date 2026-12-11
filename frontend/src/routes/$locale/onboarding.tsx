@@ -5,6 +5,7 @@ import { ArrowLeft, Loader2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
+import { useAudio } from '@/context/AudioContext'
 import { useSession } from '@/lib/auth'
 import { useLocale, useTranslations } from '@/lib/i18n'
 import { BACKEND_URL } from '@/lib/utils'
@@ -28,6 +29,7 @@ function OnboardingPage() {
   const locale = useLocale()
   const { data: session, update } = useSession()
   const navigate = useNavigate()
+  const { playSfx } = useAudio()
   const [step, setStep] = useState(1)
 
   const {
@@ -50,8 +52,7 @@ function OnboardingPage() {
   }, [session, setValue])
 
   const playSound = () => {
-    const clickAudio = new Audio('/click-sound.wav')
-    clickAudio.play().catch(() => {})
+    playSfx('/click-sound.wav')
   }
 
   const mutation = useMutation({
