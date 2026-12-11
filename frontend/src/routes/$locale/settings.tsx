@@ -87,6 +87,7 @@ function SettingsPage() {
     setNotifFeedback(null)
 
     try {
+      await navigator.serviceWorker.register('/service-worker.js')
       const reg = await navigator.serviceWorker.ready
 
       if (notificationsEnabled) {
