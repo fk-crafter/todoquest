@@ -94,6 +94,8 @@ function FriendsPage() {
       return res.json()
     },
     enabled: !!session?.accessToken,
+    refetchInterval: 5000,
+    refetchOnWindowFocus: true,
   })
 
   const { data: requests = [], isLoading: loadingRequests } = useQuery<
@@ -108,6 +110,8 @@ function FriendsPage() {
       return res.json()
     },
     enabled: !!session?.accessToken,
+    refetchInterval: 5000,
+    refetchOnWindowFocus: true,
   })
 
   const { data: sentRequests = [], isLoading: loadingSentRequests } = useQuery<
@@ -122,6 +126,8 @@ function FriendsPage() {
       return res.json()
     },
     enabled: !!session?.accessToken,
+    refetchInterval: 5000,
+    refetchOnWindowFocus: true,
   })
 
   const sendRequestMutation = useMutation({
