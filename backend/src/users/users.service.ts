@@ -27,6 +27,7 @@ export class UsersService {
       select: {
         id: true,
         name: true,
+        userTag: true,
         email: true,
         xp: true,
         level: true,
@@ -313,6 +314,7 @@ export class UsersService {
       select: {
         id: true,
         name: true,
+        userTag: true,
         email: true,
         role: true,
         level: true,
