@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import {
   Check,
   Copy,
@@ -43,7 +43,20 @@ interface SentFriendRequestEntry {
   addressee: FriendSummary
 }
 
+type FriendsTab = 'LIST' | 'REQUESTS' | 'SEARCH'
+
+const VALID_TABS: FriendsTab[] = ['LIST', 'REQUESTS', 'SEARCH']
+
 export const Route = createFileRoute('/$locale/friends')({
+  validateSearch: (search: Record<string, unknown>): { tab?: FriendsTab } => {
+    const raw =
+      typeof search.tab === 'string' ? search.tab.toUpperCase() : undefined
+    return {
+      tab: VALID_TABS.includes(raw as FriendsTab)
+        ? (raw as FriendsTab)
+        : undefined,
+    }
+  },
   component: FriendsPage,
 })
 
@@ -51,10 +64,16 @@ function FriendsPage() {
   const t = useTranslations('Friends')
   const { data: session } = useSession()
   const queryClient = useQueryClient()
+  const { tab } = Route.useSearch()
+  const navigate = useNavigate({ from: Route.fullPath })
 
-  const [activeTab, setActiveTab] = useState<'LIST' | 'REQUESTS' | 'SEARCH'>(
-    'LIST',
-  )
+  const activeTab: FriendsTab = tab ?? 'LIST'
+  const setActiveTab = (nextTab: FriendsTab) => {
+    void navigate({
+      search: nextTab === 'LIST' ? {} : { tab: nextTab },
+      replace: true,
+    })
+  }
   const [searchQuery, setSearchQuery] = useState('')
   const [searchResult, setSearchResult] = useState<FriendSummary | null>(null)
   const [searchError, setSearchError] = useState('')
