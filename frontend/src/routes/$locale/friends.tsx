@@ -365,7 +365,7 @@ function FriendsPage() {
         {activeTab === 'REQUESTS' && (
           <div className="space-y-6">
             <div className="space-y-3">
-              <h2 className="text-xs sm:text-sm font-bold text-blue-400 uppercase tracking-wider">
+              <h2 className="text-xs sm:text-sm font-bold text-blue-400 tracking-wider">
                 Reçues ({requests.length})
               </h2>
               {loadingRequests ? (
@@ -426,7 +426,7 @@ function FriendsPage() {
             </div>
 
             <div className="space-y-3 border-t border-gray-800 pt-5">
-              <h2 className="text-xs sm:text-sm font-bold text-yellow-400 uppercase tracking-wider">
+              <h2 className="text-xs sm:text-sm font-bold text-yellow-400 tracking-wider">
                 Envoyées ({sentRequests.length})
               </h2>
               {loadingSentRequests ? (
